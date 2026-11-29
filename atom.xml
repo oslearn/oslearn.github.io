@@ -10,7 +10,19 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-11-28T01:02:52.000Z</updated>
+  <updated>2026-11-29T01:09:59.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="Skill 雷达" scheme="https://oslearning.cn/categories/Skill-%E9%9B%B7%E8%BE%BE/"/>
+    <id>https://oslearning.cn/briefs/skill-radar/2026-11-29-daily/</id>
+    <link href="https://oslearning.cn/briefs/skill-radar/2026-11-29-daily/"/>
+    <published>2026-11-29T01:09:59.000Z</published>
+    <summary type="text">本期从两个容易返工的环节入手：ui-design 先把页面放到可编辑的画布上，讨论布局和空状态，再用项目已有组件实现；typescript-pro 从接口和状态分支着手，用类型检查发现遗漏或混用。浏览器验收和前端视觉设计另列在候选表，仍在冷却期，不重复推荐。；采集截止（北京时间）：2026-11-29 09:08；部分来源缺失；网页归档不代表独立事实核查或效果、安全、兼容性验证。</summary>
+    <title>Skill 雷达｜2026年11月29日</title>
+    <updated>2026-11-29T01:09:59.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>
