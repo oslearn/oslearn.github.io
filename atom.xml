@@ -10,7 +10,19 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-11-29T02:11:46.000Z</updated>
+  <updated>2026-11-30T05:23:39.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="Skill 雷达" scheme="https://oslearning.cn/categories/Skill-%E9%9B%B7%E8%BE%BE/"/>
+    <id>https://oslearning.cn/briefs/skill-radar/2026-11-30-daily/</id>
+    <link href="https://oslearning.cn/briefs/skill-radar/2026-11-30-daily/"/>
+    <published>2026-11-30T05:23:39.000Z</published>
+    <summary type="text">本期集中在权限边界与验证纪律：一条不关闭部署保护、不改全局旗标就能访问受保护预览的做法；一套把测试审计写成可证伪实验、明确调查不等于授权改代码的CI核查方法；两份针对Supabase的清单，分别处理AI生成代码反复引入的数据库权限漏洞与密钥外泄、默认公开的实时频道；以及一条用本地渲染替代云端付费模型、要求资料溯源与人工确认的视频制作流程。常青回顾一套把配色与；采集截止（北京时间）：2026-11-30 12:42；部分来源缺失；网页归档不代表独立事实核查或效果、安全、兼容性验证。</summary>
+    <title>Skill 雷达｜2026年11月30日</title>
+    <updated>2026-11-30T05:23:39.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>
