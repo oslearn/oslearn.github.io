@@ -10,7 +10,19 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-11-29T01:09:59.000Z</updated>
+  <updated>2026-11-29T02:11:46.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="GitHub 日榜" scheme="https://oslearning.cn/categories/GitHub-%E6%97%A5%E6%A6%9C/"/>
+    <id>https://oslearning.cn/briefs/github-weekly/2026-11-29-daily/</id>
+    <link href="https://oslearning.cn/briefs/github-weekly/2026-11-29-daily/"/>
+    <published>2026-11-29T02:11:46.000Z</published>
+    <summary type="text">本期 GitHub 日榜收录 16 个项目。准备提交移动应用，可以看 app-store-compliance 如何区分代码预检和人工核对；想把重复的软件操作交给脚本，可以对照 CLI-Anything 的真实后端和依赖。内容制作方面，AutoClip 把长视频剪成短片，diagram-design 则把现有流程图重绘成可发布的插图。；采集截止（北京时间）：2026-11-29 10:10；本期来源覆盖完整；网页归档不代表独立事实核查或效果、安全、兼容性验证。</summary>
+    <title>GitHub 日报｜2026年11月29日</title>
+    <updated>2026-11-29T02:11:46.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>

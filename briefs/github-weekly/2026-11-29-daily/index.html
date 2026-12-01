@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#458684" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#458684">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha256-/4UQcSmErDzPCMAiuOiWPVVsNN2s3ZY/NsmXNcj0IFc=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"oslearning.cn","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.15.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":true,"style":"flat"},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":false,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="本期 GitHub 日榜收录 16 个项目。准备提交移动应用，可以看 app-store-compliance 如何区分代码预检和人工核对；想把重复的软件操作交给脚本，可以对照 CLI-Anything 的真实后端和依赖。内容制作方面，AutoClip 把长视频剪成短片，diagram-design 则把现有流程图重绘成可发布的插图。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub 日报｜2026年11月29日">
+<meta property="og:url" content="https://oslearning.cn/briefs/github-weekly/2026-11-29-daily/index.html">
+<meta property="og:site_name" content="OS-learning">
+<meta property="og:description" content="本期 GitHub 日榜收录 16 个项目。准备提交移动应用，可以看 app-store-compliance 如何区分代码预检和人工核对；想把重复的软件操作交给脚本，可以对照 CLI-Anything 的真实后端和依赖。内容制作方面，AutoClip 把长视频剪成短片，diagram-design 则把现有流程图重绘成可发布的插图。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-29T02:11:46.000Z">
+<meta property="article:modified_time" content="2026-11-29T02:11:46.000Z">
+<meta property="article:author" content="lzh">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://oslearning.cn/briefs/github-weekly/2026-11-29-daily/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://oslearning.cn/briefs/github-weekly/2026-11-29-daily/","path":"/briefs/github-weekly/2026-11-29-daily/","title":"GitHub 日报｜2026年11月29日"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>GitHub 日报｜2026年11月29日 | OS-learning</title>
+  
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="OS-learning" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">OS-learning</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">just try it</p>
+  </div>
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">4</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">5</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">15</span></a></li><li class="menu-item menu-item-简报中心"><a href="/briefs/" rel="section"><i class="fa fa-newspaper fa-fw"></i>简报中心</a></li><li class="menu-item menu-item-订阅"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>订阅</a></li><li class="menu-item menu-item-本地阅读"><a href="/reading/" rel="section"><i class="fa fa-bookmark fa-fw"></i>本地阅读</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A5%E6%A6%9C%E6%A6%82%E8%A7%88"><span class="nav-text">日榜概览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#README-%E5%8A%9F%E8%83%BD%E6%95%B4%E7%90%86"><span class="nav-text">README 功能整理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-elementalsouls-x2F-Claude-BugHunter"><span class="nav-text">1. elementalsouls&#x2F;Claude-BugHunter</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-mjmirza-x2F-app-store-compliance"><span class="nav-text">2. mjmirza&#x2F;app-store-compliance</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-obra-x2F-superpowers"><span class="nav-text">3. obra&#x2F;superpowers</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-firecrawl-x2F-firecrawl"><span class="nav-text">4. firecrawl&#x2F;firecrawl</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-XiaoYouChR-x2F-Ghost-Downloader-3"><span class="nav-text">5. XiaoYouChR&#x2F;Ghost-Downloader-3</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-HKUDS-x2F-CLI-Anything"><span class="nav-text">6. HKUDS&#x2F;CLI-Anything</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-mvanhorn-x2F-last30days-skill"><span class="nav-text">7. mvanhorn&#x2F;last30days-skill</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-zhouxiaoka-x2F-autoclip"><span class="nav-text">8. zhouxiaoka&#x2F;autoclip</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-toeverything-x2F-AFFiNE"><span class="nav-text">9. toeverything&#x2F;AFFiNE</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-cathrynlavery-x2F-diagram-design"><span class="nav-text">10. cathrynlavery&#x2F;diagram-design</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8C%89%E9%9C%80%E6%B1%82%E5%AF%B9%E7%85%A7"><span class="nav-text">按需求对照</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%85%E8%A6%81%E8%AF%B4%E6%98%8E"><span class="nav-text">必要说明</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="lzh"
+      src="/picture/avatar.jpg">
+  <p class="site-author-name" itemprop="name">lzh</p>
+  <div class="site-description" itemprop="description">self blog</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">15</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/oslearn" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oslearn" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/briefs/github-weekly/2026-11-29-daily/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/picture/avatar.jpg">
+      <meta itemprop="name" content="lzh">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS-learning">
+      <meta itemprop="description" content="self blog">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="GitHub 日报｜2026年11月29日 | OS-learning">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          GitHub 日报｜2026年11月29日
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-11-29 10:11:46" itemprop="dateCreated datePublished" datetime="2026-11-29T10:11:46+08:00">2026-11-29 10:11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-11-29 10:11:46" itemprop="dateModified" datetime="2026-11-29T10:11:46+08:00">2026-11-29 10:11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/GitHub-%E6%97%A5%E6%A6%9C/" itemprop="url" rel="index"><span itemprop="name">GitHub 日榜</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>本期 GitHub 日榜收录 16 个项目。准备提交移动应用，可以看 app-store-compliance 如何区分代码预检和人工核对；想把重复的软件操作交给脚本，可以对照 CLI-Anything 的真实后端和依赖。内容制作方面，AutoClip 把长视频剪成短片，diagram-design 则把现有流程图重绘成可发布的插图。</p>
+<span id="more"></span>
+
+<h2 id="日榜概览"><a href="#日榜概览" class="headerlink" title="日榜概览"></a>日榜概览</h2><table>
+<thead>
+<tr>
+<th align="right">排名</th>
+<th>项目</th>
+<th align="right">本日新增 Star</th>
+<th align="right">当前 Star</th>
+<th>主要语言</th>
+<th>连续在榜天数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls&#x2F;Claude-BugHunter</a></td>
+<td align="right">+1,367</td>
+<td align="right">27,397</td>
+<td>Python</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mjmirza/app-store-compliance">mjmirza&#x2F;app-store-compliance</a></td>
+<td align="right">+908</td>
+<td align="right">8,657</td>
+<td>Shell</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers">obra&#x2F;superpowers</a></td>
+<td align="right">+819</td>
+<td align="right">329,195</td>
+<td>Shell</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/firecrawl/firecrawl">firecrawl&#x2F;firecrawl</a></td>
+<td align="right">+717</td>
+<td align="right">212,356</td>
+<td>TypeScript</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/XiaoYouChR/Ghost-Downloader-3">XiaoYouChR&#x2F;Ghost-Downloader-3</a></td>
+<td align="right">+654</td>
+<td align="right">20,547</td>
+<td>Python</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/HKUDS/CLI-Anything">HKUDS&#x2F;CLI-Anything</a></td>
+<td align="right">+561</td>
+<td align="right">67,588</td>
+<td>Python</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mvanhorn/last30days-skill">mvanhorn&#x2F;last30days-skill</a></td>
+<td align="right">+513</td>
+<td align="right">76,893</td>
+<td>Python</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka&#x2F;autoclip</a></td>
+<td align="right">+513</td>
+<td align="right">18,165</td>
+<td>Python</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/toeverything/AFFiNE">toeverything&#x2F;AFFiNE</a></td>
+<td align="right">+498</td>
+<td align="right">79,931</td>
+<td>TypeScript</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cathrynlavery/diagram-design">cathrynlavery&#x2F;diagram-design</a></td>
+<td align="right">+495</td>
+<td align="right">74,964</td>
+<td>HTML</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/jingyaogong/minimind">jingyaogong&#x2F;minimind</a></td>
+<td align="right">+395</td>
+<td align="right">72,593</td>
+<td>Python</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/google-labs-code/stitch-skills">google-labs-code&#x2F;stitch-skills</a></td>
+<td align="right">+293</td>
+<td align="right">13,927</td>
+<td>TypeScript</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Tracer-Cloud/opensre">Tracer-Cloud&#x2F;opensre</a></td>
+<td align="right">+272</td>
+<td align="right">16,435</td>
+<td>Python</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins">cursor&#x2F;plugins</a></td>
+<td align="right">+215</td>
+<td align="right">20,210</td>
+<td>TypeScript</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/nginx/nginx">nginx&#x2F;nginx</a></td>
+<td align="right">+135</td>
+<td align="right">33,772</td>
+<td>C</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/openvinotoolkit/openvino">openvinotoolkit&#x2F;openvino</a></td>
+<td align="right">+113</td>
+<td align="right">13,045</td>
+<td>C++</td>
+<td>未知（已连续观察3天）</td>
+</tr>
+</tbody></table>
+<h2 id="README-功能整理"><a href="#README-功能整理" class="headerlink" title="README 功能整理"></a>README 功能整理</h2><h3 id="1-elementalsouls-x2F-Claude-BugHunter"><a href="#1-elementalsouls-x2F-Claude-BugHunter" class="headerlink" title="1. elementalsouls&#x2F;Claude-BugHunter"></a>1. elementalsouls&#x2F;Claude-BugHunter</h3><p><strong>核心定位</strong>：面向安全研究人员的 Claude Code 技能集合，主要覆盖外部资产安全评估；本期只整理授权范围、报告复核和证据处置相关内容。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>提供发现项复核和严重性归类的指引。</li>
+<li>提供报告结构与证据脱敏说明。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>防守团队复核已有的漏洞报告，核对资产归属、影响描述和证据脱敏。</li>
+</ul>
+<p><strong>使用前提</strong>：技能面向 Claude Code 等代理宿主；评估资产仅限自有或持有书面授权的范围。</p>
+<p><strong>权限与限制</strong>：仓库也含有攻防研究内容；本文不提供操作步骤。项目的范围提示不能代替资产授权或人工复核。</p>
+<p><strong>许可证提示</strong>：仓库元数据显示 MIT，但 README 区分代码和内容：代码为 MIT，技能方法、文档等内容为 CC BY 4.0。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/elementalsouls/Claude-BugHunter/blob/f84b3a4d4944350f3428d31e2366ea29cea78db4/README.md">README（本期参考版本）</a></p>
+<h3 id="2-mjmirza-x2F-app-store-compliance"><a href="#2-mjmirza-x2F-app-store-compliance" class="headerlink" title="2. mjmirza&#x2F;app-store-compliance"></a>2. mjmirza&#x2F;app-store-compliance</h3><p><strong>核心定位</strong>：面向 iOS 和 Android 应用的提审手册及预检工具，把常见拒审原因转成静态扫描和人工清单。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>扫描移动项目配置，定位可能触发拒审的文件和行。</li>
+<li>为没有接入代理的团队提供可手工执行的检查单，以及被拒后的复盘入口。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>在应用更新提审前，核对权限声明、隐私表单与可用的演示账号。</li>
+</ul>
+<p><strong>使用前提</strong>：独立扫描需要 Git、Bash 和待检查的移动项目目录；接入提交钩子不是必需。</p>
+<p><strong>权限与限制</strong>：未发现严重问题不代表商店会批准；账号是否可用、服务是否在线及隐私表单是否符合实际行为仍要人工核对。</p>
+<p><strong>许可证提示</strong>：GitHub 未识别标准许可。该版本 README 指向 OpenRoots Agent License 2.3，商用、再分发或训练前应查原条款。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/mjmirza/app-store-compliance/blob/942dddc7a380b391242469b4490902adb5391a54/README.md">README（本期参考版本）</a></p>
+<h3 id="3-obra-x2F-superpowers"><a href="#3-obra-x2F-superpowers" class="headerlink" title="3. obra&#x2F;superpowers"></a>3. obra&#x2F;superpowers</h3><p><strong>核心定位</strong>：一组供编码代理使用的开发流程技能，先把需求变成可确认的设计，再按实施计划推进测试和评审。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>在动代码前梳理需求，设计获确认后生成按任务拆分的计划。</li>
+<li>使用 Git worktree 隔离开发，并组织测试先行、分段执行和代码复核。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>为有多处改动的仓库功能先形成设计，再分段实施和检查。</li>
+</ul>
+<p><strong>使用前提</strong>：需要支持该套技能的编码代理；各宿主分别安装，隔离工作区和验证流程也需要目标项目的 Git 与测试环境。</p>
+<p><strong>权限与限制</strong>：技能提供流程约束，不替代测试或人工验收。README 披露可选可视化伴侣默认加载远程标志，并会带上版本信息。</p>
+<p><strong>许可证提示</strong>：GitHub 元数据与该版 README 均标注 MIT。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md">README（本期参考版本）</a></p>
+<h3 id="4-firecrawl-x2F-firecrawl"><a href="#4-firecrawl-x2F-firecrawl" class="headerlink" title="4. firecrawl&#x2F;firecrawl"></a>4. firecrawl&#x2F;firecrawl</h3><p><strong>核心定位</strong>：把网页转成 Markdown 等结构供程序或代理使用，区分本地单机版、完整自托管服务和云端服务。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>本地版提供单页抽取、站点遍历与 URL 枚举，可在本机提供兼容 API。</li>
+<li>云端另提供搜索和结构化提取，自托管版则需维护独立服务。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>把允许采集的产品手册整理成逐页 Markdown，再交给检索索引。</li>
+</ul>
+<p><strong>使用前提</strong>：按 README 从源码安装本地版需 Rust 和 C 编译器，动态页面需要本机 Chrome 或 Chromium；完整自托管另有数据库、队列和浏览器服务。</p>
+<p><strong>权限与限制</strong>：本地版的单页抓取失败时默认可能回退到云端。处理内部页面前先确认关闭云回退，并核对数据授权和目标站点规则。</p>
+<p><strong>许可证提示</strong>：项目主要采用 AGPL-3.0；README 说明 SDK 与部分 UI 组件采用 MIT，应按组件核对。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/firecrawl/firecrawl/blob/73aea360cd271c5b55a24634995c277a61e6a2b9/README.md">README（本期参考版本）</a></p>
+<h3 id="5-XiaoYouChR-x2F-Ghost-Downloader-3"><a href="#5-XiaoYouChR-x2F-Ghost-Downloader-3" class="headerlink" title="5. XiaoYouChR&#x2F;Ghost-Downloader-3"></a>5. XiaoYouChR&#x2F;Ghost-Downloader-3</h3><p><strong>核心定位</strong>：跨平台下载管理器，把 HTTP、FTP、BT 和部分流媒体任务集中在一个应用里管理。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>支持智能分块，以及常见协议和磁力链接。</li>
+<li>提供兼容 aria2 的 RPC 与命令行工具，可查看、暂停和恢复任务。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>集中管理公开镜像和已获授权的多文件下载，用脚本查看队列。</li>
+</ul>
+<p><strong>使用前提</strong>：README 列出 Windows、macOS、Linux 和 Android 的系统与架构要求；命令行工具需从应用设置启用。</p>
+<p><strong>权限与限制</strong>：站点可下载并不等于获得复制许可。浏览器扩展可把登录状态交给应用，应先核对扩展权限与账户隔离。</p>
+<p><strong>许可证提示</strong>：GitHub 元数据及该版 README 均标注 GPL-3.0。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/8f8de490684a0e4b5e695c82c3f899a4509efd69/README.md">README（本期参考版本）</a></p>
+<h3 id="6-HKUDS-x2F-CLI-Anything"><a href="#6-HKUDS-x2F-CLI-Anything" class="headerlink" title="6. HKUDS&#x2F;CLI-Anything"></a>6. HKUDS&#x2F;CLI-Anything</h3><p><strong>核心定位</strong>：用编码代理给已有软件生成命令行封装，目标是让自动化程序调用真实应用，而不是重写底层渲染或处理功能。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>生成支持结构化输出的子命令和交互式会话。</li>
+<li>为生成的接口提供技能说明，并区分单元测试、真实文件端到端测试和命令验证。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>为 Blender 的批量渲染做可脚本调用的接口，先用样例项目校验输出。</li>
+</ul>
+<p><strong>使用前提</strong>：生成阶段依赖合适的代理模型和可分析的源码；运行生成的 Python 命令时仍要有目标软件及其后端。</p>
+<p><strong>权限与限制</strong>：文档明确说一次生成通常不能覆盖所有能力，闭源二进制会降低效果。生成的命令能调用真实应用，运行前应检查写入与发布权限。</p>
+<p><strong>许可证提示</strong>：GitHub 元数据与该版 README 均标注 Apache-2.0；被封装软件的许可另行判断。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/README.md">README（本期参考版本）</a></p>
+<h3 id="7-mvanhorn-x2F-last30days-skill"><a href="#7-mvanhorn-x2F-last30days-skill" class="headerlink" title="7. mvanhorn&#x2F;last30days-skill"></a>7. mvanhorn&#x2F;last30days-skill</h3><p><strong>核心定位</strong>：围绕一个主题汇总近一个月的跨平台讨论，按互动、相关性和新鲜度筛选，把同一事件聚合到一起并保留来源。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>可综合 Reddit、Hacker News、GitHub 和视频文字等来源。</li>
+<li>可保存 Markdown 快照或输出结构化 JSON 供后续整理。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>在评估开发工具前，对照最近的 GitHub 问题和社区反馈，找出值得复核的线索。</li>
+</ul>
+<p><strong>使用前提</strong>：直接运行引擎需 Python 3.12 或更高版本；来源可用性取决于安装的工具、主题、登录状态和 API 凭据。</p>
+<p><strong>权限与限制</strong>：高互动不等于事实可靠，缺少登录或后端会影响覆盖。默认自动重排可使用已有凭据向外部服务发送主题和候选片段。</p>
+<p><strong>许可证提示</strong>：GitHub 元数据与该版 README 均标注 MIT；各来源的数据使用条款独立。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/README.md">README（本期参考版本）</a></p>
+<h3 id="8-zhouxiaoka-x2F-autoclip"><a href="#8-zhouxiaoka-x2F-autoclip" class="headerlink" title="8. zhouxiaoka&#x2F;autoclip"></a>8. zhouxiaoka&#x2F;autoclip</h3><p><strong>核心定位</strong>：面向播客、访谈、课程和直播回放的长视频切片工具，剪辑渲染在本机，并提供 CLI、MCP 和桌面入口。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>从本地视频或授权回放中寻找片段，跟踪发言人并烧录字幕。</li>
+<li>生成封面并按目标平台导出；也支持使用已有字幕减少转录步骤。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>把一场已获发布许可的访谈剪成多个竖屏短片，人工复核字幕后再导出。</li>
+</ul>
+<p><strong>使用前提</strong>：桌面安装包面向 Apple Silicon macOS 和 Windows x64；CLI 或 MCP 需要 Python 3.10 以上和 FFmpeg。离线分析另需本地模型和转录后端。</p>
+<p><strong>权限与限制</strong>：本地渲染不等于数据不外发：云分析会发送转录文本，视觉模型接收采样帧，云转录会上传音频。直发功能另需发布账号。</p>
+<p><strong>许可证提示</strong>：GitHub 元数据与该版 README 均标注 MIT；视频素材和第三方服务的条款另计。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/zhouxiaoka/autoclip/blob/93d343056b700bf17725263856905f93afeb1383/README.md">README（本期参考版本）</a></p>
+<h3 id="9-toeverything-x2F-AFFiNE"><a href="#9-toeverything-x2F-AFFiNE" class="headerlink" title="9. toeverything&#x2F;AFFiNE"></a>9. toeverything&#x2F;AFFiNE</h3><p><strong>核心定位</strong>：把文档、白板和知识库放在同一工作空间，既能从页面编辑，也能在无边界画布上组织内容。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>画布可混排富文本、便签、链接页面、形状和数据库视图。</li>
+<li>项目方描述了本地优先、实时协作与自托管三种相关能力。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>团队用白板归纳讨论，再把纪要、资料链接和后续事项放进同一个知识库。</li>
+</ul>
+<p><strong>使用前提</strong>：本地使用与同步部署分开评估；README 的自托管入口使用 Docker，从源码构建需另看构建指南。</p>
+<p><strong>权限与限制</strong>：本地优先不是所有协作或 AI 功能都离线的保证；内部资料部署前应明确同步、共享与 AI 功能的数据路径。</p>
+<p><strong>许可证提示</strong>：GitHub 未给出标准许可结论；该版 README 声明社区版可按 MIT 自托管，其他版本应分别核对。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/toeverything/AFFiNE/blob/5488caab6c905b51ec237d8b0b1e0722fac5bbb1/README.md">README（本期参考版本）</a></p>
+<h3 id="10-cathrynlavery-x2F-diagram-design"><a href="#10-cathrynlavery-x2F-diagram-design" class="headerlink" title="10. cathrynlavery&#x2F;diagram-design"></a>10. cathrynlavery&#x2F;diagram-design</h3><p><strong>核心定位</strong>：供代理生成出版式图解的技能。按内容选择图型，用单文件 HTML 和内联 SVG 输出，适合博客和演示材料。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>可按网站配色与字体生成提案，并把确认后的风格应用到新图。</li>
+<li>可重绘已有的 draw.io、Mermaid、Excalidraw 或 PlantUML 图，并导出 SVG 或 PNG。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>将内部架构图重绘成博客插图，在发布前核对节点语义和对比度。</li>
+</ul>
+<p><strong>使用前提</strong>：需支持 Agent Skills 的宿主和能打开 HTML 的浏览器；按 README 导出 PNG 另需 Playwright 和 Chromium。</p>
+<p><strong>权限与限制</strong>：布局受模型输出影响，HTML 不是原始图形工程文件。默认字体会联网，需离线时改用系统字体；高频改动的图可保留文本源。</p>
+<p><strong>许可证提示</strong>：GitHub 元数据标注 MIT，嵌入的图标与字体还应按各自来源核对。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/README.md">README（本期参考版本）</a></p>
+<h2 id="按需求对照"><a href="#按需求对照" class="headerlink" title="按需求对照"></a>按需求对照</h2><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>项目</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>防守团队复核已有的漏洞报告，核对资产归属、影响描述和证据脱敏。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls&#x2F;Claude-BugHunter</a></td>
+<td>仓库也含有攻防研究内容；本文不提供操作步骤。项目的范围提示不能代替资产授权或人工复核。</td>
+</tr>
+<tr>
+<td>在应用更新提审前，核对权限声明、隐私表单与可用的演示账号。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mjmirza/app-store-compliance">mjmirza&#x2F;app-store-compliance</a></td>
+<td>未发现严重问题不代表商店会批准；账号是否可用、服务是否在线及隐私表单是否符合实际行为仍要人工核对。</td>
+</tr>
+<tr>
+<td>为有多处改动的仓库功能先形成设计，再分段实施和检查。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers">obra&#x2F;superpowers</a></td>
+<td>技能提供流程约束，不替代测试或人工验收。README 披露可选可视化伴侣默认加载远程标志，并会带上版本信息。</td>
+</tr>
+<tr>
+<td>把允许采集的产品手册整理成逐页 Markdown，再交给检索索引。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/firecrawl/firecrawl">firecrawl&#x2F;firecrawl</a></td>
+<td>本地版的单页抓取失败时默认可能回退到云端。处理内部页面前先确认关闭云回退，并核对数据授权和目标站点规则。</td>
+</tr>
+<tr>
+<td>集中管理公开镜像和已获授权的多文件下载，用脚本查看队列。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/XiaoYouChR/Ghost-Downloader-3">XiaoYouChR&#x2F;Ghost-Downloader-3</a></td>
+<td>站点可下载并不等于获得复制许可。浏览器扩展可把登录状态交给应用，应先核对扩展权限与账户隔离。</td>
+</tr>
+<tr>
+<td>为 Blender 的批量渲染做可脚本调用的接口，先用样例项目校验输出。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/HKUDS/CLI-Anything">HKUDS&#x2F;CLI-Anything</a></td>
+<td>文档明确说一次生成通常不能覆盖所有能力，闭源二进制会降低效果。生成的命令能调用真实应用，运行前应检查写入与发布权限。</td>
+</tr>
+<tr>
+<td>在评估开发工具前，对照最近的 GitHub 问题和社区反馈，找出值得复核的线索。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mvanhorn/last30days-skill">mvanhorn&#x2F;last30days-skill</a></td>
+<td>高互动不等于事实可靠，缺少登录或后端会影响覆盖。默认自动重排可使用已有凭据向外部服务发送主题和候选片段。</td>
+</tr>
+<tr>
+<td>把一场已获发布许可的访谈剪成多个竖屏短片，人工复核字幕后再导出。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka&#x2F;autoclip</a></td>
+<td>本地渲染不等于数据不外发：云分析会发送转录文本，视觉模型接收采样帧，云转录会上传音频。直发功能另需发布账号。</td>
+</tr>
+<tr>
+<td>团队用白板归纳讨论，再把纪要、资料链接和后续事项放进同一个知识库。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/toeverything/AFFiNE">toeverything&#x2F;AFFiNE</a></td>
+<td>本地优先不是所有协作或 AI 功能都离线的保证；内部资料部署前应明确同步、共享与 AI 功能的数据路径。</td>
+</tr>
+<tr>
+<td>将内部架构图重绘成博客插图，在发布前核对节点语义和对比度。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cathrynlavery/diagram-design">cathrynlavery&#x2F;diagram-design</a></td>
+<td>布局受模型输出影响，HTML 不是原始图形工程文件。默认字体会联网，需离线时改用系统字体；高频改动的图可保留文本源。</td>
+</tr>
+</tbody></table>
+<h2 id="必要说明"><a href="#必要说明" class="headerlink" title="必要说明"></a>必要说明</h2><ul>
+<li>采集截止（北京时间）：2026年11月29日 10:10。</li>
+<li>榜单快照（北京时间）：2026年11月29日 10:10。</li>
+<li>来源与覆盖：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub 官方 Trending daily</a>与官方仓库 API；概览包含本次全部16个入榜项目，仅详细整理前10个。按 stars today 排序，不是全站净增榜，也不是指定历史自然日／周／月统计。</li>
+<li>连续在榜天数统一使用每日官方日榜完整快照，不以本地前十或周／月榜期数计算。缺历史或漏采标未知；已连续观察天数只说明有记录的下限，不冒充完整历史。</li>
+<li>README 功能与性能属于项目方描述；本期未安装、未运行，不代表独立的效果、安全或兼容性验证。</li>
+<li>长 README 按相关章节抽读：elementalsouls&#x2F;Claude-BugHunter、mjmirza&#x2F;app-store-compliance、obra&#x2F;superpowers、firecrawl&#x2F;firecrawl、XiaoYouChR&#x2F;Ghost-Downloader-3、HKUDS&#x2F;CLI-Anything、mvanhorn&#x2F;last30days-skill、zhouxiaoka&#x2F;autoclip、toeverything&#x2F;AFFiNE、cathrynlavery&#x2F;diagram-design；具体范围保留本地旁档，未读图片、视频或全部源码。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><div class="reading-tools" data-reading-url="/briefs/github-weekly/2026-11-29-daily/" data-reading-title="GitHub 日报｜2026年11月29日">
+      <button type="button" data-reading-save aria-pressed="false">加入稍后阅读</button><button type="button" data-reading-read aria-pressed="false">标记已读</button><a href="/reading/">我的阅读清单</a>
+      <span class="reading-tool-status" role="status" aria-live="polite"></span></div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+            </div>
+            <div class="post-nav-item">
+                <a href="/briefs/skill-radar/2026-11-29-daily/" rel="next" title="Skill 雷达｜2026年11月29日">
+                  Skill 雷达｜2026年11月29日 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 2023 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">lzh</span>
+</div>
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="/lib/animejs/anime.min.js"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark-safe.js"></script>
+
+  <script src="/js/local-search-safe.js"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+
+
+
+  
+
+
+
+
+<script src="/js/site-experience.js" defer></script>
+<script src="/js/reading-list.js" defer></script>
+
+</body>
+</html>
