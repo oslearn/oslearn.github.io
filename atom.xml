@@ -10,7 +10,19 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-11-30T05:23:39.000Z</updated>
+  <updated>2026-12-01T13:05:48.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="Skill 雷达" scheme="https://oslearning.cn/categories/Skill-%E9%9B%B7%E8%BE%BE/"/>
+    <id>https://oslearning.cn/briefs/skill-radar/2026-12-01-daily/</id>
+    <link href="https://oslearning.cn/briefs/skill-radar/2026-12-01-daily/"/>
+    <published>2026-12-01T13:05:48.000Z</published>
+    <summary type="text">这期看三项 REA 维护技能怎样追到工具结果出错的位置、核对客户端实际拿到的契约，以及从固定 Git 历史整理更新日志；另有一套通用回归修复清单。常青回顾关注两种验证任务：为代理技能保留评测基线，以及在不触碰主网的前提下梳理 Solana 钱包与交易模拟。；采集截止（北京时间）：2026-12-01 21:04；部分来源缺失；网页归档不代表独立事实核查或效果、安全、兼容性验证。</summary>
+    <title>Skill 雷达｜2026年12月01日</title>
+    <updated>2026-12-01T13:05:48.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#458684" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#458684">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha256-/4UQcSmErDzPCMAiuOiWPVVsNN2s3ZY/NsmXNcj0IFc=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"oslearning.cn","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.15.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":true,"style":"flat"},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":false,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="这期看三项 REA 维护技能怎样追到工具结果出错的位置、核对客户端实际拿到的契约，以及从固定 Git 历史整理更新日志；另有一套通用回归修复清单。常青回顾关注两种验证任务：为代理技能保留评测基线，以及在不触碰主网的前提下梳理 Solana 钱包与交易模拟。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skill 雷达｜2026年12月01日">
+<meta property="og:url" content="https://oslearning.cn/briefs/skill-radar/2026-12-01-daily/index.html">
+<meta property="og:site_name" content="OS-learning">
+<meta property="og:description" content="这期看三项 REA 维护技能怎样追到工具结果出错的位置、核对客户端实际拿到的契约，以及从固定 Git 历史整理更新日志；另有一套通用回归修复清单。常青回顾关注两种验证任务：为代理技能保留评测基线，以及在不触碰主网的前提下梳理 Solana 钱包与交易模拟。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-01T13:05:48.000Z">
+<meta property="article:modified_time" content="2026-12-01T13:05:48.000Z">
+<meta property="article:author" content="lzh">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://oslearning.cn/briefs/skill-radar/2026-12-01-daily/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://oslearning.cn/briefs/skill-radar/2026-12-01-daily/","path":"/briefs/skill-radar/2026-12-01-daily/","title":"Skill 雷达｜2026年12月01日"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Skill 雷达｜2026年12月01日 | OS-learning</title>
+  
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="OS-learning" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">OS-learning</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">just try it</p>
+  </div>
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">4</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">5</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">17</span></a></li><li class="menu-item menu-item-简报中心"><a href="/briefs/" rel="section"><i class="fa fa-newspaper fa-fw"></i>简报中心</a></li><li class="menu-item menu-item-订阅"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>订阅</a></li><li class="menu-item menu-item-本地阅读"><a href="/reading/" rel="section"><i class="fa fa-bookmark fa-fw"></i>本地阅读</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Skill-%E6%A6%82%E8%A7%88"><span class="nav-text">Skill 概览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E6%9C%9F%E6%8E%A8%E8%8D%90"><span class="nav-text">本期推荐</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#17-rea-bug-fix"><span class="nav-text">17. rea-bug-fix</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#13-rea-changelog-update"><span class="nav-text">13. rea-changelog-update</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-rea-tool-design"><span class="nav-text">10. rea-tool-design</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#16-coding"><span class="nav-text">16. coding</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E9%9D%92%E5%9B%9E%E9%A1%BE"><span class="nav-text">常青回顾</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#18-skill-creator"><span class="nav-text">18. skill-creator</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-solana-dev"><span class="nav-text">4. solana-dev</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%85%E8%A6%81%E8%AF%B4%E6%98%8E"><span class="nav-text">必要说明</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="lzh"
+      src="/picture/avatar.jpg">
+  <p class="site-author-name" itemprop="name">lzh</p>
+  <div class="site-description" itemprop="description">self blog</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">17</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/oslearn" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oslearn" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/briefs/skill-radar/2026-12-01-daily/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/picture/avatar.jpg">
+      <meta itemprop="name" content="lzh">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS-learning">
+      <meta itemprop="description" content="self blog">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Skill 雷达｜2026年12月01日 | OS-learning">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Skill 雷达｜2026年12月01日
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-01 21:05:48" itemprop="dateCreated datePublished" datetime="2026-12-01T21:05:48+08:00">2026-12-01 21:05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-01 21:05:48" itemprop="dateModified" datetime="2026-12-01T21:05:48+08:00">2026-12-01 21:05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Skill-%E9%9B%B7%E8%BE%BE/" itemprop="url" rel="index"><span itemprop="name">Skill 雷达</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>这期看三项 REA 维护技能怎样追到工具结果出错的位置、核对客户端实际拿到的契约，以及从固定 Git 历史整理更新日志；另有一套通用回归修复清单。常青回顾关注两种验证任务：为代理技能保留评测基线，以及在不触碰主网的前提下梳理 Solana 钱包与交易模拟。</p>
+<span id="more"></span>
+
+<h2 id="Skill-概览"><a href="#Skill-概览" class="headerlink" title="Skill 概览"></a>Skill 概览</h2><p>下表展示本期候选，收录不等于推荐；详细介绍见后文。</p>
+<table>
+<thead>
+<tr>
+<th align="right">序号</th>
+<th>Skill</th>
+<th>功能简介</th>
+<th>主要应用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/designed-by-ai/skills/blob/f47b51b1bccec1eb6394709edd0230db0c32863f/skills/design-mobile-apps/SKILL.md">design-mobile-apps</a></td>
+<td>用 Sleek 生成移动端屏幕，核对渲染后转成应用组件。</td>
+<td>移动原型比选；设计向开发交接</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design/SKILL.md">frontend-design</a></td>
+<td>先定界面视觉方向，再检查布局、交互状态和可访问性。</td>
+<td>现有产品界面改版；建立按钮与表单状态规范</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/uxpilot-ai/frontend-design-skill/blob/bb66c42c14385784d196b8b5c833946f082957f0/skills/ui-design/SKILL.md">ui-design</a></td>
+<td>先做可编辑的 UX Pilot 画布，再按确定的方案实现界面。</td>
+<td>后台仪表盘设计评审；从现有 HTML 整理方案</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/solana-foundation/solana-dev-skill/blob/c9da2624cc6baca5c8c2123ea50d92ef19f1c917/skills/solana-dev/SKILL.md">solana-dev</a></td>
+<td>为 Solana 应用整理钱包兼容、链上程序开发与本地模拟测试。</td>
+<td>测试网的钱包连接检查；旧客户端迁移规划</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vicotrbb/cubebot/blob/67479994b787d6613eb4f61f02711c2c1e2018cf/apps/orchestrator/skills/design/SKILL.md">design</a></td>
+<td>按页面任务确定视觉方向，再检查交互状态和移动端表现。</td>
+<td>落地页视觉评审；表单状态验收</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/6625dc153b3746a4a3e1f439dad3917f5b684e7a/.agents/skills/rea-ci-tests-audit/SKILL.md">rea-ci-tests-audit</a></td>
+<td>追踪 CI 如何发现和执行测试，区分假通过、覆盖缺口与测得的成本。</td>
+<td>定位流水线漏跑测试；评估缓存或并行调整</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/webapp-testing/SKILL.md">webapp-testing</a></td>
+<td>用 Playwright 验证本地页面的交互并抓取截图或控制台日志。</td>
+<td>检查前端表单与按钮；定位页面加载后的异常</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Videirafo/hypervideira-skill/blob/ed9d43423c9e3204d122a26445c09b4f7568cbc7/skills/automation/SKILL.md">hypervideira-automation</a></td>
+<td>给工具调用加只读优先、写操作确认和外部结果复核。</td>
+<td>审查批量文件整理流程；界定代理可写范围</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vicotrbb/cubebot/blob/67479994b787d6613eb4f61f02711c2c1e2018cf/apps/orchestrator/skills/create-room-or-team/SKILL.md">create-room-or-team</a></td>
+<td>设计共享房间或有负责人和汇报关系的代理团队。</td>
+<td>建立项目协作房间；重排常设任务责任</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/6625dc153b3746a4a3e1f439dad3917f5b684e7a/.agents/skills/rea-tool-design/SKILL.md">rea-tool-design</a></td>
+<td>核对客户端实际看到的工具契约、可用条件、错误恢复与证据。</td>
+<td>核对 CLI 和 MCP 输出一致性；设计部分结果和继续入口</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Videirafo/hypervideira-skill/blob/ed9d43423c9e3204d122a26445c09b4f7568cbc7/skills/ux-ui/SKILL.md">hypervideira-ux-ui</a></td>
+<td>按交互状态、键盘与读屏语义检查真实界面。</td>
+<td>移动表单验收；补齐空态、失败态和焦点</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vicotrbb/cubebot/blob/67479994b787d6613eb4f61f02711c2c1e2018cf/apps/orchestrator/skills/create-agent/SKILL.md">create-agent</a></td>
+<td>为 Cubebot 常设代理设计职责、交付规则和授权边界。</td>
+<td>规划重复的工单分流；界定草拟而非发送的职责</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/6625dc153b3746a4a3e1f439dad3917f5b684e7a/.agents/skills/rea-changelog-update/SKILL.md">rea-changelog-update</a></td>
+<td>从固定 Git 历史生成发布说明的来源清单并核对归因。</td>
+<td>生成版本发布说明；复核 PR 与问题归因</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/slack-gif-creator/SKILL.md">slack-gif-creator</a></td>
+<td>用 Python 逐帧制作并压缩面向 Slack 的小动图。</td>
+<td>制作界面动效示意；制作队内自定义表情</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Videirafo/hypervideira-skill/blob/ed9d43423c9e3204d122a26445c09b4f7568cbc7/skills/security/SKILL.md">hypervideira-security</a></td>
+<td>检查资产边界、服务端权限、数据隔离与秘密管理。</td>
+<td>审查租户间数据隔离；梳理代理工具权限</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vicotrbb/cubebot/blob/67479994b787d6613eb4f61f02711c2c1e2018cf/apps/orchestrator/skills/coding/SKILL.md">coding</a></td>
+<td>把代码改动转成可复现目标，并用回归检查验证最小修复。</td>
+<td>小范围回归修复；审阅改动的证据链</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/6625dc153b3746a4a3e1f439dad3917f5b684e7a/.agents/skills/rea-bug-fix/SKILL.md">rea-bug-fix</a></td>
+<td>定位错误事实在哪一层产生，并用独立预期验证回归。</td>
+<td>处理工具结果不一致；校正恢复提示的验证</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator/SKILL.md">skill-creator</a></td>
+<td>编写或改进代理技能，进行基线对照并核验触发描述。</td>
+<td>比较技能改版前后的任务完成情况；检查触发误判</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Videirafo/hypervideira-skill/blob/ed9d43423c9e3204d122a26445c09b4f7568cbc7/skills/saas/SKILL.md">hypervideira-saas</a></td>
+<td>用合成租户核对服务端隔离、权益状态和计费边界。</td>
+<td>审查跨租户操作；为权益变更添加失败路径</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vicotrbb/cubebot/blob/67479994b787d6613eb4f61f02711c2c1e2018cf/apps/orchestrator/skills/build-app/SKILL.md">build-app</a></td>
+<td>把小型静态或带后端应用注册到 Cubebot 控制台。</td>
+<td>建立内部轻量看板；展示授权连接的结果</td>
+</tr>
+</tbody></table>
+<h2 id="本期推荐"><a href="#本期推荐" class="headerlink" title="本期推荐"></a>本期推荐</h2><h3 id="17-rea-bug-fix"><a href="#17-rea-bug-fix" class="headerlink" title="17. rea-bug-fix"></a>17. <a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/6625dc153b3746a4a3e1f439dad3917f5b684e7a/.agents/skills/rea-bug-fix/SKILL.md">rea-bug-fix</a></h3><p>沿服务契约、输入校验、提供方状态和结果交付追溯异常，只在产生错误事实的层面修正；回归的预期取自独立依据而不是被测函数。</p>
+<p><strong>精选原因</strong>：在产生错误事实的位置修正而不是加下游兜底，能避免多端输出继续互相矛盾。本期未取得本周或累计的独立安装统计，按功能价值精选。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>处理工具结果不一致</li>
+<li>校正恢复提示的验证</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>对本地测试中错误的结果摘要追到产生层，用可观察的输入输出写回归。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需要对应代码、可复现样本和独立预期；相似表象不证明根因相同。</p>
+<h3 id="13-rea-changelog-update"><a href="#13-rea-changelog-update" class="headerlink" title="13. rea-changelog-update"></a>13. <a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/6625dc153b3746a4a3e1f439dad3917f5b684e7a/.agents/skills/rea-changelog-update/SKILL.md">rea-changelog-update</a></h3><p>固定发布基线和目标提交，把开发历史、已关联拉取请求及确认关闭的问题整理成清单，再按读者可感知的变化写更新日志，保留贡献者出处及不确定的归因。</p>
+<p><strong>精选原因</strong>：先固定证据范围、再按用户影响整理，对于发布说明既要简明又要保留归因的项目很实用。本期未取得本周或累计的独立安装统计，按功能价值精选。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>生成版本发布说明</li>
+<li>复核 PR 与问题归因</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>为两个已固定提交之间的变更拟发布说明，保留未知归因，不改发布 PR。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需要可访问的 Git 历史和相关元数据；撰写说明不授权推送或打标签。</p>
+<h3 id="10-rea-tool-design"><a href="#10-rea-tool-design" class="headerlink" title="10. rea-tool-design"></a>10. <a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/6625dc153b3746a4a3e1f439dad3917f5b684e7a/.agents/skills/rea-tool-design/SKILL.md">rea-tool-design</a></h3><p>从实际对客户端呈现的 CLI 或 MCP 契约核对参数、可用条件、结果语义和来源证据；用代表性操作检查部分覆盖、失败恢复及边界。</p>
+<p><strong>精选原因</strong>：以客户端实际收到的契约为准，能发现文档规则没有进入可见描述或返回值的差距。本期未取得本周或累计的独立安装统计，按功能价值精选。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>核对 CLI 和 MCP 输出一致性</li>
+<li>设计部分结果和继续入口</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>选一个分页查询，解释何时结果只是部分覆盖、客户端怎样续读。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需有对应的 REA 版本和检查环境；仅测模拟提供方不能推出生产行为。</p>
+<h3 id="16-coding"><a href="#16-coding" class="headerlink" title="16. coding"></a>16. <a target="_blank" rel="noopener" href="https://github.com/vicotrbb/cubebot/blob/67479994b787d6613eb4f61f02711c2c1e2018cf/apps/orchestrator/skills/coding/SKILL.md">coding</a></h3><p>将改动先转成可验证目标，查清契约和调用关系后做最小修改；排查故障时先复现、明确原始原因并使用能在旧实现上失败的回归检查。</p>
+<p><strong>精选原因</strong>：先说明怎样证明改动有效，再做最小改动，适合手头已有清晰症状的维护工作。本期未取得本周或累计的独立安装统计，按功能价值精选。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>小范围回归修复</li>
+<li>审阅改动的证据链</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>为测试环境中复现的空态显示问题写回归用例，再拟最小修复方案。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需有本地代码和可复现测试；变更范围、权限以及未跑检查要单独说明。</p>
+<h2 id="常青回顾"><a href="#常青回顾" class="headerlink" title="常青回顾"></a>常青回顾</h2><h3 id="18-skill-creator"><a href="#18-skill-creator" class="headerlink" title="18. skill-creator"></a>18. <a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator/SKILL.md">skill-creator</a></h3><p>把技能的触发条件、输入和产物写成可检查的需求，然后用代表性任务对比有无技能或修改前后的表现，结合定量断言和人工评审调整内容。</p>
+<p><strong>精选原因</strong>：把任务结果和触发判断分开评测，并保留原版本对照，可看清改动究竟解决了哪类问题。skills.sh 累计记录约 <strong>44.8万次安装</strong>，本周记录 <strong>968次安装</strong>。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>比较技能改版前后的任务完成情况</li>
+<li>检查触发误判</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>为文件整理技能设计对照样例，分开记录输出质量和是否应触发。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：完整评测依赖宿主和配套脚本，可能增加模型消耗；要用脱敏样本并留出未参与改稿的例子。</p>
+<h3 id="4-solana-dev"><a href="#4-solana-dev" class="headerlink" title="4. solana-dev"></a>4. <a target="_blank" rel="noopener" href="https://github.com/solana-foundation/solana-dev-skill/blob/c9da2624cc6baca5c8c2123ea50d92ef19f1c917/skills/solana-dev/SKILL.md">solana-dev</a></h3><p>为 Solana 项目提供钱包交互、交易版本选择、链上程序及本地测试的路径。它把浏览器签名、服务端签名和本地模拟分开，并给旧版客户端的迁移留出入口。</p>
+<p><strong>精选原因</strong>：本地模拟、钱包支持和交易签名各有检查点，适合为现有应用建立不触碰主网的验收清单。skills.sh 累计记录约 <strong>12.0万次安装</strong>。本期仅作观察项介绍。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>测试网的钱包连接检查</li>
+<li>旧客户端迁移规划</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>在本地环境列出钱包连接和交易模拟的验证点，不签名、不发送。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：按任务配置 Node、Rust 或链上工具链；钱包、交易版本和签名环境需单独确认，避免接触真实资产。</p>
+<h2 id="必要说明"><a href="#必要说明" class="headerlink" title="必要说明"></a>必要说明</h2><ul>
+<li>采集截止（北京时间）：2026年12月01日 21:04。</li>
+<li>来源与覆盖：skills.sh、GitHub、Hacker News；部分来源缺失，采集不完整；未取得：部分Skill正文或辅助资料、部分项目目录。仅为有限采样，不是全网榜单。</li>
+<li>数据口径：安装数据来自 skills.sh；“本周”沿用平台统计窗口，累计数覆盖历史安装，不等于独立用户或实际使用次数。未取得的数据不按零处理。</li>
+<li>使用说明：基于公开文档整理，全部条目未安装、未运行；不代表独立的效果、安全或兼容性验证。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><div class="reading-tools" data-reading-url="/briefs/skill-radar/2026-12-01-daily/" data-reading-title="Skill 雷达｜2026年12月01日">
+      <button type="button" data-reading-save aria-pressed="false">加入稍后阅读</button><button type="button" data-reading-read aria-pressed="false">标记已读</button><a href="/reading/">我的阅读清单</a>
+      <span class="reading-tool-status" role="status" aria-live="polite"></span></div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+            </div>
+            <div class="post-nav-item">
+                <a href="/briefs/skill-radar/2026-11-30-daily/" rel="next" title="Skill 雷达｜2026年11月30日">
+                  Skill 雷达｜2026年11月30日 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 2023 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">lzh</span>
+</div>
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="/lib/animejs/anime.min.js"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark-safe.js"></script>
+
+  <script src="/js/local-search-safe.js"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+
+
+
+  
+
+
+
+
+<script src="/js/site-experience.js" defer></script>
+<script src="/js/reading-list.js" defer></script>
+
+</body>
+</html>
