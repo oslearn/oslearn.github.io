@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#458684" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#458684">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha256-/4UQcSmErDzPCMAiuOiWPVVsNN2s3ZY/NsmXNcj0IFc=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"oslearning.cn","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.15.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":true,"style":"flat"},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":false,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="目录也可以承担交接工作：榜首项目把流程、检查点和状态保存在普通文件里。几款本地模型工具则解决不同约束：Magnitude 分层读取权重，Basalt 针对特定显卡，Unsloth 还覆盖微调和导出。选择前先分清缺的是显存、训练工具，还是可审查的工作流程。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub 日报｜2026年12月08日">
+<meta property="og:url" content="https://oslearning.cn/briefs/github-weekly/2026-12-08-daily/index.html">
+<meta property="og:site_name" content="OS-learning">
+<meta property="og:description" content="目录也可以承担交接工作：榜首项目把流程、检查点和状态保存在普通文件里。几款本地模型工具则解决不同约束：Magnitude 分层读取权重，Basalt 针对特定显卡，Unsloth 还覆盖微调和导出。选择前先分清缺的是显存、训练工具，还是可审查的工作流程。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T13:49:51.000Z">
+<meta property="article:modified_time" content="2026-12-11T13:49:51.000Z">
+<meta property="article:author" content="lzh">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://oslearning.cn/briefs/github-weekly/2026-12-08-daily/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://oslearning.cn/briefs/github-weekly/2026-12-08-daily/","path":"/briefs/github-weekly/2026-12-08-daily/","title":"GitHub 日报｜2026年12月08日"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>GitHub 日报｜2026年12月08日 | OS-learning</title>
+  
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="OS-learning" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">OS-learning</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">just try it</p>
+  </div>
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">4</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">5</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">19</span></a></li><li class="menu-item menu-item-简报中心"><a href="/briefs/" rel="section"><i class="fa fa-newspaper fa-fw"></i>简报中心</a></li><li class="menu-item menu-item-订阅"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>订阅</a></li><li class="menu-item menu-item-本地阅读"><a href="/reading/" rel="section"><i class="fa fa-bookmark fa-fw"></i>本地阅读</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A5%E6%A6%9C%E6%A6%82%E8%A7%88"><span class="nav-text">日榜概览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#README-%E5%8A%9F%E8%83%BD%E6%95%B4%E7%90%86"><span class="nav-text">README 功能整理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-RinDig-x2F-icm-architect"><span class="nav-text">1. RinDig&#x2F;icm-architect</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-magnitudedev-x2F-magnitude"><span class="nav-text">2. magnitudedev&#x2F;magnitude</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-thesysdev-x2F-openui"><span class="nav-text">3. thesysdev&#x2F;openui</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-BitterSecurity-x2F-Decepticon"><span class="nav-text">4. BitterSecurity&#x2F;Decepticon</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-jesdga95-x2F-basalt"><span class="nav-text">5. jesdga95&#x2F;basalt</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-jackwener-x2F-OpenCLI"><span class="nav-text">6. jackwener&#x2F;OpenCLI</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-unslothai-x2F-unsloth"><span class="nav-text">7. unslothai&#x2F;unsloth</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-ChromeDevTools-x2F-chrome-devtools-mcp"><span class="nav-text">8. ChromeDevTools&#x2F;chrome-devtools-mcp</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-andrewyng-x2F-openworker"><span class="nav-text">9. andrewyng&#x2F;openworker</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-rohitg00-x2F-ai-engineering-from-scratch"><span class="nav-text">10. rohitg00&#x2F;ai-engineering-from-scratch</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8C%89%E9%9C%80%E6%B1%82%E5%AF%B9%E7%85%A7"><span class="nav-text">按需求对照</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%85%E8%A6%81%E8%AF%B4%E6%98%8E"><span class="nav-text">必要说明</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="lzh"
+      src="/picture/avatar.jpg">
+  <p class="site-author-name" itemprop="name">lzh</p>
+  <div class="site-description" itemprop="description">self blog</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">19</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/oslearn" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oslearn" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/briefs/github-weekly/2026-12-08-daily/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/picture/avatar.jpg">
+      <meta itemprop="name" content="lzh">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS-learning">
+      <meta itemprop="description" content="self blog">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="GitHub 日报｜2026年12月08日 | OS-learning">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          GitHub 日报｜2026年12月08日
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-11 21:49:51" itemprop="dateCreated datePublished" datetime="2026-12-11T21:49:51+08:00">2026-12-11 21:49</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 21:49:51" itemprop="dateModified" datetime="2026-12-11T21:49:51+08:00">2026-12-11 21:49</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/GitHub-%E6%97%A5%E6%A6%9C/" itemprop="url" rel="index"><span itemprop="name">GitHub 日榜</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>目录也可以承担交接工作：榜首项目把流程、检查点和状态保存在普通文件里。几款本地模型工具则解决不同约束：Magnitude 分层读取权重，Basalt 针对特定显卡，Unsloth 还覆盖微调和导出。选择前先分清缺的是显存、训练工具，还是可审查的工作流程。</p>
+<span id="more"></span>
+
+<h2 id="日榜概览"><a href="#日榜概览" class="headerlink" title="日榜概览"></a>日榜概览</h2><table>
+<thead>
+<tr>
+<th align="right">排名</th>
+<th>项目</th>
+<th align="right">本日新增 Star</th>
+<th align="right">当前 Star</th>
+<th>主要语言</th>
+<th>连续在榜天数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect">RinDig&#x2F;icm-architect</a></td>
+<td align="right">+1,704</td>
+<td align="right">9,614</td>
+<td>Python</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude">magnitudedev&#x2F;magnitude</a></td>
+<td align="right">+1,416</td>
+<td align="right">12,454</td>
+<td>Rust</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui">thesysdev&#x2F;openui</a></td>
+<td align="right">+1,182</td>
+<td align="right">21,189</td>
+<td>TypeScript</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>BitterSecurity&#x2F;Decepticon（仅记录）</td>
+<td align="right">+713</td>
+<td align="right">8,917</td>
+<td>Python</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt">jesdga95&#x2F;basalt</a></td>
+<td align="right">+616</td>
+<td align="right">4,385</td>
+<td>C++</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI">jackwener&#x2F;OpenCLI</a></td>
+<td align="right">+576</td>
+<td align="right">32,559</td>
+<td>JavaScript</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth">unslothai&#x2F;unsloth</a></td>
+<td align="right">+464</td>
+<td align="right">82,370</td>
+<td>Python</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools&#x2F;chrome-devtools-mcp</a></td>
+<td align="right">+400</td>
+<td align="right">62,011</td>
+<td>TypeScript</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker">andrewyng&#x2F;openworker</a></td>
+<td align="right">+241</td>
+<td align="right">22,020</td>
+<td>Python</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch">rohitg00&#x2F;ai-engineering-from-scratch</a></td>
+<td align="right">+219</td>
+<td align="right">82,163</td>
+<td>Python</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/ruvnet/ruflo">ruvnet&#x2F;ruflo</a></td>
+<td align="right">+135</td>
+<td align="right">83,200</td>
+<td>TypeScript</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/nodejs/node">nodejs&#x2F;node</a></td>
+<td align="right">+79</td>
+<td align="right">123,676</td>
+<td>JavaScript</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/zeux/meshoptimizer">zeux&#x2F;meshoptimizer</a></td>
+<td align="right">+60</td>
+<td align="right">9,233</td>
+<td>C++</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/prometheus/prometheus">prometheus&#x2F;prometheus</a></td>
+<td align="right">+42</td>
+<td align="right">68,320</td>
+<td>Go</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/elastic/elasticsearch">elastic&#x2F;elasticsearch</a></td>
+<td align="right">+40</td>
+<td align="right">79,010</td>
+<td>Java</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/grafana/loki">grafana&#x2F;loki</a></td>
+<td align="right">+28</td>
+<td align="right">29,426</td>
+<td>Go</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/goharbor/harbor">goharbor&#x2F;harbor</a></td>
+<td align="right">+22</td>
+<td align="right">29,901</td>
+<td>Go</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/helm/helm">helm&#x2F;helm</a></td>
+<td align="right">+17</td>
+<td align="right">30,653</td>
+<td>Go</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/prettier/prettier">prettier&#x2F;prettier</a></td>
+<td align="right">+17</td>
+<td align="right">52,543</td>
+<td>JavaScript</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/fluxcd/flux2">fluxcd&#x2F;flux2</a></td>
+<td align="right">+5</td>
+<td align="right">8,606</td>
+<td>Go</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+<tr>
+<td align="right">21</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/rancher/rancher">rancher&#x2F;rancher</a></td>
+<td align="right">+2</td>
+<td align="right">26,141</td>
+<td>Go</td>
+<td>未知（已连续观察1天）</td>
+</tr>
+</tbody></table>
+<h2 id="README-功能整理"><a href="#README-功能整理" class="headerlink" title="README 功能整理"></a>README 功能整理</h2><h3 id="1-RinDig-x2F-icm-architect"><a href="#1-RinDig-x2F-icm-architect" class="headerlink" title="1. RinDig&#x2F;icm-architect"></a>1. RinDig&#x2F;icm-architect</h3><p><strong>核心定位</strong>：用目录表达工作顺序，把中间状态留在 Markdown 文件里，以便另一个没有会话记忆的代理也能接手。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>新建模式从工作描述提取阶段；重整模式先清点文件、追踪引用，提出迁移表供人确认。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>交接每周反复执行的资料整理，让接手者从目录里看出已做哪一步、还有什么要核对。</li>
+</ul>
+<p><strong>使用前提</strong>：需要可以阅读技能文件的代理；若要实际改目录，还需要相应的本地文件权限。</p>
+<p><strong>权限与限制</strong>：重整会移动文件，先审查迁移表并备份；目录清楚并不证明上游材料正确。</p>
+<p><strong>许可证提示</strong>：README 明示采用 MIT 许可。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/README.md">README（本期参考版本）</a></p>
+<h3 id="2-magnitudedev-x2F-magnitude"><a href="#2-magnitudedev-x2F-magnitude" class="headerlink" title="2. magnitudedev&#x2F;magnitude"></a>2. magnitudedev&#x2F;magnitude</h3><p><strong>核心定位</strong>：把稀疏模型中的不同专家权重放在显存、内存和 SSD，通过预取让本机有机会运行大于显存的模型。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>按具体硬件调整计算内核；可通过兼容接口向本地助手提供模型。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>模型尺寸超过单卡显存时，比较分层存储的可行性与缩小模型的取舍。</li>
+</ul>
+<p><strong>使用前提</strong>：需先下载支持的 GGUF 模型；GPU 方案仍须让活动专家装入显存。</p>
+<p><strong>权限与限制</strong>：速度取决于缓存命中、可用内存和磁盘吞吐；文中的性能对比是项目方数据。</p>
+<p><strong>许可证提示</strong>：README 标注引擎采用 Apache 2.0；下载的模型权重应另查许可。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude/blob/2899bc4e947f27703888e53a70bfa29a9ec55ef2/README.md">README（本期参考版本）</a></p>
+<h3 id="3-thesysdev-x2F-openui"><a href="#3-thesysdev-x2F-openui" class="headerlink" title="3. thesysdev&#x2F;openui"></a>3. thesysdev&#x2F;openui</h3><p><strong>核心定位</strong>：让模型从开发者事先定义的组件中组织界面，而不是直接把回答当成一段网页代码。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>同一组件库既生成给模型的说明，也约束客户端如何逐段显示表单、表格和图表。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>让客服助手把几个可选方案呈现为可比较的表格，而非长段说明。</li>
+</ul>
+<p><strong>使用前提</strong>：需要提供组件库、模型和与应用框架相配的渲染器。</p>
+<p><strong>权限与限制</strong>：可显示的内容受组件定义限制；界面能画出来，不等于表单内容正确或后端操作获准。</p>
+<p><strong>许可证提示</strong>：仓库元数据标注 MIT；外部模型服务不在该许可范围内。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui/blob/41b22dd83c86d4745ef11a7e20262d50be08acba/README.md">README（本期参考版本）</a></p>
+<h3 id="4-BitterSecurity-x2F-Decepticon"><a href="#4-BitterSecurity-x2F-Decepticon" class="headerlink" title="4. BitterSecurity&#x2F;Decepticon"></a>4. BitterSecurity&#x2F;Decepticon</h3><p>仅记录：不公开使用入口或操作说明。</p>
+<h3 id="5-jesdga95-x2F-basalt"><a href="#5-jesdga95-x2F-basalt" class="headerlink" title="5. jesdga95&#x2F;basalt"></a>5. jesdga95&#x2F;basalt</h3><p><strong>核心定位</strong>：面向 NVIDIA Blackwell 显卡的本地推理引擎，将放不进显存的专家权重保存在系统内存。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>本机服务提供兼容的模型接口；预编译包和源码构建对平台各有要求。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>已有 Blackwell 工作站时，先评估模型、显存和内存能否匹配，再决定是否迁移已有客户端。</li>
+</ul>
+<p><strong>使用前提</strong>：要求受支持的 Blackwell 硬件与 CUDA 13；预编译 Linux 包对系统运行库也有最低版本要求。</p>
+<p><strong>权限与限制</strong>：有 NVIDIA 显卡并不等于兼容；默认服务监听回环地址，不能据此假定已有远程访问控制。</p>
+<p><strong>许可证提示</strong>：元数据标注引擎为 MIT；权重的许可需要分别核对。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt/blob/6002264c59b3b331291823a38d8cfb3bf2a91f93/README.md">README（本期参考版本）</a></p>
+<h3 id="6-jackwener-x2F-OpenCLI"><a href="#6-jackwener-x2F-OpenCLI" class="headerlink" title="6. jackwener&#x2F;OpenCLI"></a>6. jackwener&#x2F;OpenCLI</h3><p><strong>核心定位</strong>：把网页及浏览器操作整理成命令行接口，程序可直接解析结构化结果，不必猜测终端排版。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>通常向标准输出写 JSON，错误附带错误码和提示；面向人的帮助和版本输出保留自己的格式。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>在自己维护的网站上做界面回归，把查询结果交给脚本核对并区分失败原因。</li>
+</ul>
+<p><strong>使用前提</strong>：npm 安装路线需要 Node.js 20.18.1 或更新版本；浏览器路线还需要 Chrome 扩展和本地守护进程。</p>
+<p><strong>权限与限制</strong>：连接已登录的浏览器会扩大实际访问范围，宜使用独立测试配置，不把写操作当成纯查询。</p>
+<p><strong>许可证提示</strong>：采集到的仓库许可为 Apache 2.0，目标网站规则仍需另行遵守。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI/blob/5ee6512a74cb67cad88e2e5f41c31dac0e22effa/README.md">README（本期参考版本）</a></p>
+<h3 id="7-unslothai-x2F-unsloth"><a href="#7-unslothai-x2F-unsloth" class="headerlink" title="7. unslothai&#x2F;unsloth"></a>7. unslothai&#x2F;unsloth</h3><p><strong>核心定位</strong>：把本地运行模型、整理训练数据、微调和导出权重接到同一套工具中；桌面界面与核心包并非同一许可。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>可从文档整理数据集，进行 LoRA 等训练，再导出 GGUF 等格式。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>已有内部资料和合规的数据集时，对比直接检索与微调后本地推理的效果。</li>
+</ul>
+<p><strong>使用前提</strong>：先选与硬件和后端匹配的模型；执行命令或处理内部文件时要限制文件访问。</p>
+<p><strong>权限与限制</strong>：性能数字来自项目方，不是本榜实测；对外提供界面或开放远程访问时应另审权限。</p>
+<p><strong>许可证提示</strong>：README 区分 Apache 2.0 核心包与采用 AGPL-3.0 的部分可选组件，含 Studio UI。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth/blob/d5b283ca9308f7c084f95d84a47da5e94c78a8cd/README.md">README（本期参考版本）</a></p>
+<h3 id="8-ChromeDevTools-x2F-chrome-devtools-mcp"><a href="#8-ChromeDevTools-x2F-chrome-devtools-mcp" class="headerlink" title="8. ChromeDevTools&#x2F;chrome-devtools-mcp"></a>8. ChromeDevTools&#x2F;chrome-devtools-mcp</h3><p><strong>核心定位</strong>：让开发助手通过 MCP 或命令行检查正在运行的 Chrome，结合控制台、网络记录和性能轨迹诊断网页问题。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>可录制性能轨迹，并把页面现象与控制台错误、资源请求对照。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>自己维护的网页加载慢时，先在测试浏览器复现，区分是网络请求还是渲染耗时。</li>
+</ul>
+<p><strong>使用前提</strong>：需要 Node.js LTS、npm 和受支持的 Chrome；其他 Chromium 分支并无兼容保证。</p>
+<p><strong>权限与限制</strong>：客户端可读写浏览器里的内容。性能功能可能把页面 URL 发给 CrUX，应避免带入私密地址或个人会话。</p>
+<p><strong>许可证提示</strong>：仓库元数据标注 Apache 2.0，不涵盖被检查页面的数据授权。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/528d964e4010297c1c5b594d64bbc95bc8df50f3/README.md">README（本期参考版本）</a></p>
+<h3 id="9-andrewyng-x2F-openworker"><a href="#9-andrewyng-x2F-openworker" class="headerlink" title="9. andrewyng&#x2F;openworker"></a>9. andrewyng&#x2F;openworker</h3><p><strong>核心定位</strong>：把办公代理放到桌面工作目录中，把每次工具调用、谁批准了它以及执行结果留在同一会话。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>可先读取会议记录、提出写入简报的请求，再由人批准；也可选用受限制的执行环境。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>需要把会议纪要整理为一页决策与待办时，让代理保留原件并在保存新文件前展示拟议操作。</li>
+</ul>
+<p><strong>使用前提</strong>：需有工作目录和可用模型；可接本地模型，外部应用连接另需对应授权。</p>
+<p><strong>权限与限制</strong>：本地优先不代表使用云模型或外部连接器时数据都不离机；自动审查也不能保证判断正确。</p>
+<p><strong>许可证提示</strong>：采集到的仓库元数据标注 MIT；第三方模型服务条款另计。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker/blob/83dc779b6e6f36316b4886a7ba460b687d5ae183/README.md">README（本期参考版本）</a></p>
+<h3 id="10-rohitg00-x2F-ai-engineering-from-scratch"><a href="#10-rohitg00-x2F-ai-engineering-from-scratch" class="headerlink" title="10. rohitg00&#x2F;ai-engineering-from-scratch"></a>10. rohitg00&#x2F;ai-engineering-from-scratch</h3><p><strong>核心定位</strong>：通过写出一个足够小、能运行的实现来学 AI 工程，再回到框架里寻找同一机制。</p>
+<p><strong>主要功能</strong>：</p>
+<ul>
+<li>课程把阅读、实现、运行和留存证据分开；示例用一次矩阵向量运算解释神经网络层。</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>学习者能调用模型 SDK，却不知道循环为何反复调用同一工具时，可先复现一个最小循环。</li>
+</ul>
+<p><strong>使用前提</strong>：需要能编写基本代码；本地示例采用 Python，后续课程的工具要求并不完全相同。</p>
+<p><strong>权限与限制</strong>：能跑通某一课的例子不等于具备生产部署能力；本期仅阅读选定章节，未验证整套课程。</p>
+<p><strong>许可证提示</strong>：仓库元数据标注 MIT；所引用的外部材料不自动继承该许可。</p>
+<p>来源：<a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch/blob/37de61e822a7b7054554a94e099cd3bf65d6427b/README.md">README（本期参考版本）</a></p>
+<h2 id="按需求对照"><a href="#按需求对照" class="headerlink" title="按需求对照"></a>按需求对照</h2><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>项目</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>交接每周反复执行的资料整理，让接手者从目录里看出已做哪一步、还有什么要核对。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/RinDig/icm-architect">RinDig&#x2F;icm-architect</a></td>
+<td>重整会移动文件，先审查迁移表并备份；目录清楚并不证明上游材料正确。</td>
+</tr>
+<tr>
+<td>模型尺寸超过单卡显存时，比较分层存储的可行性与缩小模型的取舍。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/magnitudedev/magnitude">magnitudedev&#x2F;magnitude</a></td>
+<td>速度取决于缓存命中、可用内存和磁盘吞吐；文中的性能对比是项目方数据。</td>
+</tr>
+<tr>
+<td>让客服助手把几个可选方案呈现为可比较的表格，而非长段说明。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/thesysdev/openui">thesysdev&#x2F;openui</a></td>
+<td>可显示的内容受组件定义限制；界面能画出来，不等于表单内容正确或后端操作获准。</td>
+</tr>
+<tr>
+<td>已有 Blackwell 工作站时，先评估模型、显存和内存能否匹配，再决定是否迁移已有客户端。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/jesdga95/basalt">jesdga95&#x2F;basalt</a></td>
+<td>有 NVIDIA 显卡并不等于兼容；默认服务监听回环地址，不能据此假定已有远程访问控制。</td>
+</tr>
+<tr>
+<td>在自己维护的网站上做界面回归，把查询结果交给脚本核对并区分失败原因。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/jackwener/OpenCLI">jackwener&#x2F;OpenCLI</a></td>
+<td>连接已登录的浏览器会扩大实际访问范围，宜使用独立测试配置，不把写操作当成纯查询。</td>
+</tr>
+<tr>
+<td>已有内部资料和合规的数据集时，对比直接检索与微调后本地推理的效果。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/unslothai/unsloth">unslothai&#x2F;unsloth</a></td>
+<td>性能数字来自项目方，不是本榜实测；对外提供界面或开放远程访问时应另审权限。</td>
+</tr>
+<tr>
+<td>自己维护的网页加载慢时，先在测试浏览器复现，区分是网络请求还是渲染耗时。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools&#x2F;chrome-devtools-mcp</a></td>
+<td>客户端可读写浏览器里的内容。性能功能可能把页面 URL 发给 CrUX，应避免带入私密地址或个人会话。</td>
+</tr>
+<tr>
+<td>需要把会议纪要整理为一页决策与待办时，让代理保留原件并在保存新文件前展示拟议操作。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/andrewyng/openworker">andrewyng&#x2F;openworker</a></td>
+<td>本地优先不代表使用云模型或外部连接器时数据都不离机；自动审查也不能保证判断正确。</td>
+</tr>
+<tr>
+<td>学习者能调用模型 SDK，却不知道循环为何反复调用同一工具时，可先复现一个最小循环。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch">rohitg00&#x2F;ai-engineering-from-scratch</a></td>
+<td>能跑通某一课的例子不等于具备生产部署能力；本期仅阅读选定章节，未验证整套课程。</td>
+</tr>
+</tbody></table>
+<h2 id="必要说明"><a href="#必要说明" class="headerlink" title="必要说明"></a>必要说明</h2><ul>
+<li>采集截止（北京时间）：2026年12月08日 20:52。</li>
+<li>榜单快照（北京时间）：2026年12月08日 19:54。</li>
+<li>来源与覆盖：<a target="_blank" rel="noopener" href="https://github.com/trending?since=daily">GitHub 官方 Trending daily</a>与官方仓库 API；概览包含本次全部21个入榜项目，前10个项目中，不公开『仅记录』项的详解。按 stars today 排序，不是全站净增榜，也不是指定历史自然日／周／月统计。</li>
+<li>连续在榜天数统一使用每日官方日榜完整快照，不以本地前十或周／月榜期数计算。缺历史或漏采标未知；已连续观察天数只说明有记录的下限，不冒充完整历史。</li>
+<li>README 功能与性能属于项目方描述；本期未安装、未运行，不代表独立的效果、安全或兼容性验证。</li>
+<li>标为「仅记录」的项目保留原排名和榜单数据，不展示项目链接、操作说明或使用场景；不递补其他项目。</li>
+<li>长 README 按相关章节抽读：magnitudedev&#x2F;magnitude、thesysdev&#x2F;openui、jesdga95&#x2F;basalt、jackwener&#x2F;OpenCLI、unslothai&#x2F;unsloth、ChromeDevTools&#x2F;chrome-devtools-mcp、andrewyng&#x2F;openworker、rohitg00&#x2F;ai-engineering-from-scratch；具体范围保留本地旁档，未读图片、视频或全部源码。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><div class="reading-tools" data-reading-url="/briefs/github-weekly/2026-12-08-daily/" data-reading-title="GitHub 日报｜2026年12月08日">
+      <button type="button" data-reading-save aria-pressed="false">加入稍后阅读</button><button type="button" data-reading-read aria-pressed="false">标记已读</button><a href="/reading/">我的阅读清单</a>
+      <span class="reading-tool-status" role="status" aria-live="polite"></span></div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+            </div>
+            <div class="post-nav-item">
+                <a href="/briefs/skill-radar/2026-12-07-daily/" rel="next" title="Skill 雷达｜2026年12月07日">
+                  Skill 雷达｜2026年12月07日 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 2023 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">lzh</span>
+</div>
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="/lib/animejs/anime.min.js"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark-safe.js"></script>
+
+  <script src="/js/local-search-safe.js"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+
+
+
+  
+
+
+
+
+<script src="/js/site-experience.js" defer></script>
+<script src="/js/reading-list.js" defer></script>
+
+</body>
+</html>

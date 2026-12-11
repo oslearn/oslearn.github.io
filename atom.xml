@@ -10,7 +10,19 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-12-07T02:58:33.000Z</updated>
+  <updated>2026-12-11T13:49:51.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="GitHub 日榜" scheme="https://oslearning.cn/categories/GitHub-%E6%97%A5%E6%A6%9C/"/>
+    <id>https://oslearning.cn/briefs/github-weekly/2026-12-08-daily/</id>
+    <link href="https://oslearning.cn/briefs/github-weekly/2026-12-08-daily/"/>
+    <published>2026-12-11T13:49:51.000Z</published>
+    <summary type="text">目录也可以承担交接工作：榜首项目把流程、检查点和状态保存在普通文件里。几款本地模型工具则解决不同约束：Magnitude 分层读取权重，Basalt 针对特定显卡，Unsloth 还覆盖微调和导出。选择前先分清缺的是显存、训练工具，还是可审查的工作流程。；采集截止（北京时间）：2026-12-08 20:52；本期来源覆盖完整；网页归档不代表独立事实核查或效果、安全、兼容性验证。</summary>
+    <title>GitHub 日报｜2026年12月08日</title>
+    <updated>2026-12-11T13:49:51.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>
