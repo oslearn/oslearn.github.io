@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#458684" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#458684">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha256-/4UQcSmErDzPCMAiuOiWPVVsNN2s3ZY/NsmXNcj0IFc=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"oslearning.cn","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.15.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":true,"style":"flat"},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":false,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="本期从安装前到合并前，关注几道容易漏掉的检查：先核对第三方 Skill 的说明与实际行为，再用 Git 钩子减少代理误操作，用 Playwright 留下页面交互证据，并观察如何只读审查发布工作流。常青回顾聚焦两项日常实践：从公共接口写行为测试，以及把代码规范与需求符合度分开评审。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skill 雷达｜2026年12月08日">
+<meta property="og:url" content="https://oslearning.cn/briefs/skill-radar/2026-12-08-daily/index.html">
+<meta property="og:site_name" content="OS-learning">
+<meta property="og:description" content="本期从安装前到合并前，关注几道容易漏掉的检查：先核对第三方 Skill 的说明与实际行为，再用 Git 钩子减少代理误操作，用 Playwright 留下页面交互证据，并观察如何只读审查发布工作流。常青回顾聚焦两项日常实践：从公共接口写行为测试，以及把代码规范与需求符合度分开评审。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T14:17:32.000Z">
+<meta property="article:modified_time" content="2026-12-11T14:17:32.000Z">
+<meta property="article:author" content="lzh">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://oslearning.cn/briefs/skill-radar/2026-12-08-daily/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://oslearning.cn/briefs/skill-radar/2026-12-08-daily/","path":"/briefs/skill-radar/2026-12-08-daily/","title":"Skill 雷达｜2026年12月08日"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Skill 雷达｜2026年12月08日 | OS-learning</title>
+  
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="OS-learning" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">OS-learning</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">just try it</p>
+  </div>
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">4</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">5</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">20</span></a></li><li class="menu-item menu-item-简报中心"><a href="/briefs/" rel="section"><i class="fa fa-newspaper fa-fw"></i>简报中心</a></li><li class="menu-item menu-item-订阅"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>订阅</a></li><li class="menu-item menu-item-本地阅读"><a href="/reading/" rel="section"><i class="fa fa-bookmark fa-fw"></i>本地阅读</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Skill-%E6%A6%82%E8%A7%88"><span class="nav-text">Skill 概览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E6%9C%9F%E6%8E%A8%E8%8D%90"><span class="nav-text">本期推荐</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#7-skill-security"><span class="nav-text">7. skill-security</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#17-git-guardrails-claude-code"><span class="nav-text">17. git-guardrails-claude-code</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-webapp-testing"><span class="nav-text">10. webapp-testing</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#14-ci-cd-security"><span class="nav-text">14. ci-cd-security</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E9%9D%92%E5%9B%9E%E9%A1%BE"><span class="nav-text">常青回顾</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-tdd"><span class="nav-text">4. tdd</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#12-code-review"><span class="nav-text">12. code-review</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%85%E8%A6%81%E8%AF%B4%E6%98%8E"><span class="nav-text">必要说明</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="lzh"
+      src="/picture/avatar.jpg">
+  <p class="site-author-name" itemprop="name">lzh</p>
+  <div class="site-description" itemprop="description">self blog</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">20</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/oslearn" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oslearn" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/briefs/skill-radar/2026-12-08-daily/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/picture/avatar.jpg">
+      <meta itemprop="name" content="lzh">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS-learning">
+      <meta itemprop="description" content="self blog">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Skill 雷达｜2026年12月08日 | OS-learning">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Skill 雷达｜2026年12月08日
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-11 22:17:32" itemprop="dateCreated datePublished" datetime="2026-12-11T22:17:32+08:00">2026-12-11 22:17</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 22:17:32" itemprop="dateModified" datetime="2026-12-11T22:17:32+08:00">2026-12-11 22:17</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Skill-%E9%9B%B7%E8%BE%BE/" itemprop="url" rel="index"><span itemprop="name">Skill 雷达</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>本期从安装前到合并前，关注几道容易漏掉的检查：先核对第三方 Skill 的说明与实际行为，再用 Git 钩子减少代理误操作，用 Playwright 留下页面交互证据，并观察如何只读审查发布工作流。常青回顾聚焦两项日常实践：从公共接口写行为测试，以及把代码规范与需求符合度分开评审。</p>
+<span id="more"></span>
+
+<h2 id="Skill-概览"><a href="#Skill-概览" class="headerlink" title="Skill 概览"></a>Skill 概览</h2><p>下表展示本期候选，收录不等于推荐；详细介绍见后文。</p>
+<table>
+<thead>
+<tr>
+<th align="right">序号</th>
+<th>Skill</th>
+<th>功能简介</th>
+<th>主要应用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/productivity/grill-me/SKILL.md">grill-me</a></td>
+<td>以连续提问收紧方案，具体访谈交给独立技能。</td>
+<td>立项前澄清目标和非目标</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md">frontend-design</a></td>
+<td>从实际用户和内容推导视觉设计，再检查实现。</td>
+<td>重做模板感过强的产品首页</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/engineering/grill-with-docs/SKILL.md">grill-with-docs</a></td>
+<td>把方案追问和领域术语、决策文档整理连在一起。</td>
+<td>跨团队沟通后整理领域词汇</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/engineering/tdd/SKILL.md">tdd</a></td>
+<td>按公共接口约定测试边界，再以红绿重构逐步交付。</td>
+<td>用行为测试覆盖结算规则变更</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/engineering/research/SKILL.md">research</a></td>
+<td>用一手资料回答具体问题，产出带出处和缺口的 Markdown 笔记。</td>
+<td>核对依赖版本的接口差异</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/beltsh/superpowers/blob/13ccb5ea05deaa3ff9c8ba5c78d1e37756cc14b5/tools/social/twitter-automation/SKILL.md">twitter-automation</a></td>
+<td>统一管理社交内容与互动，包含会改变账号状态的操作。</td>
+<td>梳理社交内容发布的审批步骤</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/superagent-ai/skills/blob/0da315b873ed141025fa601ed6e0ebe0c878d5af/skills/skill-security/SKILL.md">skill-security</a></td>
+<td>把技能包静态扫描和人工复核结合起来，先核对说明与行为。</td>
+<td>审核待引入的第三方技能包</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>release</td>
+<td>仅记录：不公开使用入口或操作说明</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/333a74def601bcac8dce31bac50ea0da069967b6/.agents/skills/rea-ci-tests-audit/SKILL.md">rea-ci-tests-audit</a></td>
+<td>追踪实际执行的 CI 和测试，再核查假通过与性能成本。</td>
+<td>检查改动路径过滤是否漏跑测试</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md">webapp-testing</a></td>
+<td>用 Playwright 检查本地网页的交互、截图和浏览器日志。</td>
+<td>联调后检查表单提示及页面导航</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/megaartaiking-cmd/clone-website-builder/blob/dffdf2f6df8c4ad955602f7564c6d152b7e337c1/SKILL.md">clone-website-builder</a></td>
+<td>把参考布局拆成组件与响应式规则，用自有品牌内容重建。</td>
+<td>把自有旧官网迁移到新前端框架</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/engineering/code-review/SKILL.md">code-review</a></td>
+<td>在同一差异里分别核对仓库规范与任务要求。</td>
+<td>审查有明确验收条件的功能分支</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/beltsh/superpowers/blob/13ccb5ea05deaa3ff9c8ba5c78d1e37756cc14b5/tools/video/ai-video-generation/SKILL.md">ai-video-generation</a></td>
+<td>从授权素材或文字生成短片，也提供编辑和辅助音视频能力。</td>
+<td>为产品概念设计短片分镜草案</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/superagent-ai/skills/blob/0da315b873ed141025fa601ed6e0ebe0c878d5af/skills/ci-cd-security/SKILL.md">ci-cd-security</a></td>
+<td>静态复核流水线触发、权限边界与依赖固定情况。</td>
+<td>合并前检查发布工作流的最小权限</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>untrusted-helper</td>
+<td>仅记录：不公开使用入口或操作说明</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/333a74def601bcac8dce31bac50ea0da069967b6/.agents/skills/rea-artifact-format/SKILL.md">rea-artifact-format</a></td>
+<td>通过已知样本和规格核对制品格式，再补解析器与回归检查。</td>
+<td>为自有归档格式补充只读识别</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/misc/git-guardrails-claude-code/SKILL.md">git-guardrails-claude-code</a></td>
+<td>在代理执行 Git 命令前拦截已指定的高风险操作。</td>
+<td>为受控工作区限制代理误推与破坏性修改</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/beltsh/superpowers/blob/13ccb5ea05deaa3ff9c8ba5c78d1e37756cc14b5/tools/image/ai-image-generation/SKILL.md">ai-image-generation</a></td>
+<td>以文字与授权参考图生成、编辑或合成图像素材。</td>
+<td>为自有产品制作多种背景试稿</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td>redteam-autoresearch</td>
+<td>仅记录：不公开使用入口或操作说明</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/morluto/rea/blob/333a74def601bcac8dce31bac50ea0da069967b6/.agents/skills/rea-analysis-optimization/SKILL.md">rea-analysis-optimization</a></td>
+<td>先查重复工作，再比较证据等价的分析耗时与资源占用。</td>
+<td>比较分析结果缓存前后的资源开销</td>
+</tr>
+</tbody></table>
+<h2 id="本期推荐"><a href="#本期推荐" class="headerlink" title="本期推荐"></a>本期推荐</h2><h3 id="7-skill-security"><a href="#7-skill-security" class="headerlink" title="7. skill-security"></a>7. <a target="_blank" rel="noopener" href="https://github.com/superagent-ai/skills/blob/0da315b873ed141025fa601ed6e0ebe0c878d5af/skills/skill-security/SKILL.md">skill-security</a></h3><p>先对候选技能做静态扫描，再由模型对照其声明、文档与可执行代码解释可疑发现，区分规则命中与能够确认的行为。</p>
+<p><strong>精选原因</strong>：先找应读的文件，再检查功能说明是否与行为一致，适合作为安装前的防御性初筛。skills.sh 本周记录 <strong>2,190次安装</strong>。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>审核待引入的第三方技能包</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>列出需检查的文件和理由，区分静态信号和已证实的行为，不安装技能。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需要先审查扫描器与运行环境；动态行为、非英语文本和间接链路都可能漏检。</p>
+<h3 id="17-git-guardrails-claude-code"><a href="#17-git-guardrails-claude-code" class="headerlink" title="17. git-guardrails-claude-code"></a>17. <a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/misc/git-guardrails-claude-code/SKILL.md">git-guardrails-claude-code</a></h3><p>给 Claude Code 的 Bash 工具挂接命令前检查，按项目或全局作用域阻止若干高影响 Git 操作，并允许调整拦截范围。</p>
+<p><strong>精选原因</strong>：安装前可先约定作用域，适合需要区分代理权限和操作者本人权限的团队。skills.sh 本周记录 <strong>2,587次安装</strong>。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>为受控工作区限制代理误推与破坏性修改</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>先列出要拦截的操作和生效范围，给出无副作用的验收清单。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：依赖 Claude Code 的 Bash 钩子及匹配规则；全局配置影响其他项目，不替代服务端保护。</p>
+<h3 id="10-webapp-testing"><a href="#10-webapp-testing" class="headerlink" title="10. webapp-testing"></a>10. <a target="_blank" rel="noopener" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md">webapp-testing</a></h3><p>组织本地 Playwright 检查：静态页面先读结构，动态应用先启动和定位，再运行交互、保存截图并查看浏览器日志。</p>
+<p><strong>精选原因</strong>：把交互步骤、截图和错误日志放进同一次检查，便于复现联调中出现的页面问题。skills.sh 本周记录 <strong>1,132次安装</strong>。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>联调后检查表单提示及页面导航</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>在本地环境验证表单成功和失败，各保留截图和控制台异常。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需要 Python、Playwright 和可启动应用；后台轮询页面应按应用就绪条件等待。</p>
+<h3 id="14-ci-cd-security"><a href="#14-ci-cd-security" class="headerlink" title="14. ci-cd-security"></a>14. <a target="_blank" rel="noopener" href="https://github.com/superagent-ai/skills/blob/0da315b873ed141025fa601ed6e0ebe0c878d5af/skills/ci-cd-security/SKILL.md">ci-cd-security</a></h3><p>按工作流的触发、权限、依赖固定及产物来源等维度阅读 YAML，把可疑点写为带位置和修复方向的防御性审查意见。</p>
+<p><strong>精选原因</strong>：对把普通校验与特权发布分开审阅有帮助，但输出仍需由维护者结合仓库设置确认。skills.sh 本周记录 <strong>2,188次安装</strong>。本期仅作观察项介绍。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>合并前检查发布工作流的最小权限</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>读本仓库发布配置，列出访问权限偏大的位置及防御性修复建议。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：只依据 YAML 筛查，平台设置、第三方动作的实际行为和运行态需额外验证。</p>
+<h2 id="常青回顾"><a href="#常青回顾" class="headerlink" title="常青回顾"></a>常青回顾</h2><h3 id="4-tdd"><a href="#4-tdd" class="headerlink" title="4. tdd"></a>4. <a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/engineering/tdd/SKILL.md">tdd</a></h3><p>围绕已约定的公共接口做小步测试驱动开发：先让一个行为测试失败，再用最小实现通过，最后在测试全绿时重构。</p>
+<p><strong>精选原因</strong>：把确认测试边界安排在写测试之前，适合避免把临时实现细节锁进回归用例。skills.sh 累计记录约 <strong>133.4万次安装</strong>，本周记录 <strong>4,680次安装</strong>。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>用行为测试覆盖结算规则变更</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>先列出结算接口可观察的行为，确认边界后再做首条失败测试。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需要测试框架和可运行基线；先确认公共边界，不把内部调用顺序当成目标行为。</p>
+<h3 id="12-code-review"><a href="#12-code-review" class="headerlink" title="12. code-review"></a>12. <a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills/blob/9169c92c5e536f285f006f878095963b4afc675e/skills/engineering/code-review/SKILL.md">code-review</a></h3><p>先确定比对基准，再分别审查变更遵循仓库规范与满足原始任务的程度；汇总时保留两组证据，不把猜测当缺陷。</p>
+<p><strong>精选原因</strong>：把风格争议和需求漏做分开，报告能说明每条意见应对照哪份证据来复核。skills.sh 累计记录约 <strong>98.7万次安装</strong>，本周记录 <strong>4,673次安装</strong>。</p>
+<p><strong>适用场景</strong></p>
+<ul>
+<li>审查有明确验收条件的功能分支</li>
+</ul>
+<p><strong>可以这样提出任务（示意）</strong></p>
+<blockquote>
+<p>与指定基准比较，把违反项目规则和没有实现需求的地方分别列出。</p>
+</blockquote>
+<p><strong>使用前提与限制</strong>：需要固定基准和可取得的需求；原文使用并行审阅代理，须获相应授权。</p>
+<h2 id="必要说明"><a href="#必要说明" class="headerlink" title="必要说明"></a>必要说明</h2><ul>
+<li>采集截止（北京时间）：2026年12月08日 19:53。</li>
+<li>来源与覆盖：skills.sh、GitHub、Hacker News；部分来源缺失，采集不完整；未取得：部分Skill正文或辅助资料、部分项目目录。仅为有限采样，不是全网榜单。</li>
+<li>数据口径：安装数据来自 skills.sh；“本周”沿用平台统计窗口，累计数覆盖历史安装，不等于独立用户或实际使用次数。未取得的数据不按零处理。</li>
+<li>使用说明：基于公开文档整理，全部条目未安装、未运行；不代表独立的效果、安全或兼容性验证。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer"><div class="reading-tools" data-reading-url="/briefs/skill-radar/2026-12-08-daily/" data-reading-title="Skill 雷达｜2026年12月08日">
+      <button type="button" data-reading-save aria-pressed="false">加入稍后阅读</button><button type="button" data-reading-read aria-pressed="false">标记已读</button><a href="/reading/">我的阅读清单</a>
+      <span class="reading-tool-status" role="status" aria-live="polite"></span></div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+            </div>
+            <div class="post-nav-item">
+                <a href="/briefs/github-weekly/2026-12-08-daily/" rel="next" title="GitHub 日报｜2026年12月08日">
+                  GitHub 日报｜2026年12月08日 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 2023 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">lzh</span>
+</div>
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="/lib/animejs/anime.min.js"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/next-boot.js"></script><script src="/js/bookmark-safe.js"></script>
+
+  <script src="/js/local-search-safe.js"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+
+
+
+  
+
+
+
+
+<script src="/js/site-experience.js" defer></script>
+<script src="/js/reading-list.js" defer></script>
+
+</body>
+</html>
