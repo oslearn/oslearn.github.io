@@ -10,7 +10,19 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-12-11T14:17:32.000Z</updated>
+  <updated>2026-12-11T14:59:55.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="GitHub 日榜" scheme="https://oslearning.cn/categories/GitHub-%E6%97%A5%E6%A6%9C/"/>
+    <id>https://oslearning.cn/briefs/github-weekly/2026-12-11-daily/</id>
+    <link href="https://oslearning.cn/briefs/github-weekly/2026-12-11-daily/"/>
+    <published>2026-12-11T14:59:55.000Z</published>
+    <summary type="text">本期值得横向比较的是代理怎样处理信息：LangBot 把模型和知识库接进群聊，Hindsight 把决策保留到下一次会话，Context Mode 则把长日志留在本地索引，只把所需片段送入上下文。开发工具方面，一组项目分别关注缩小代码改动、组织终端与编辑器的会话，以及在不同平台构建 Rust 界面或 Swift 应用。；采集截止（北京时间）：2026-12-11 22:58；本期来源覆盖完整；网页归档不代表独立事实核查或效果、安全、兼容性验证。</summary>
+    <title>GitHub 日报｜2026年12月11日</title>
+    <updated>2026-12-11T14:59:55.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>
@@ -236,16 +248,4 @@
     <title>new paper</title>
     <updated>2023-03-29T16:06:33.000Z</updated>
   <summary type="text"></summary></entry>
-  <entry>
-    <author>
-      <name>lzh</name>
-    </author>
-    <category term="test" scheme="https://oslearning.cn/tags/test/"/>
-    <id>https://oslearning.cn/2023/03/29/test/</id>
-    <link href="https://oslearning.cn/2023/03/29/test/"/>
-    <published>2023-03-29T11:28:40.000Z</published>
-    <summary type="text">this is a test papers void main()&amp;#123; return;&amp;#125;</summary>
-    <title>test</title>
-    <updated>2023-03-29T16:06:33.000Z</updated>
-  </entry>
 </feed>
