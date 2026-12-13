@@ -10,7 +10,19 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-12-11T14:59:55.000Z</updated>
+  <updated>2026-12-13T02:33:27.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="GitHub 日榜" scheme="https://oslearning.cn/categories/GitHub-%E6%97%A5%E6%A6%9C/"/>
+    <id>https://oslearning.cn/briefs/github-weekly/2026-12-13-daily/</id>
+    <link href="https://oslearning.cn/briefs/github-weekly/2026-12-13-daily/"/>
+    <published>2026-12-13T02:33:27.000Z</published>
+    <summary type="text">本期可以对照三层工具：Context Mode 处理开发日志，不让整段输出挤满上下文；Hermes Agent 和 LangBot 分别从跨会话助手与团队聊天入口组织工作；Weave Router 在 API 层把请求分给不同模型。另有 Ponytail 的任务到 PR 流程，以及 GPUI 的 Rust 界面框架。；采集截止（北京时间）：2026-12-13 10:32；本期来源覆盖完整；网页归档不代表独立事实核查或效果、安全、兼容性验证。</summary>
+    <title>GitHub 日报｜2026年12月13日</title>
+    <updated>2026-12-13T02:33:27.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>
@@ -237,15 +249,5 @@
     <published>2023-03-29T16:22:02.000Z</published>
     <title>file2</title>
     <updated>2023-03-29T16:22:28.000Z</updated>
-  <summary type="text"></summary></entry>
-  <entry>
-    <author>
-      <name>lzh</name>
-    </author>
-    <id>https://oslearning.cn/2023/03/29/new-paper/</id>
-    <link href="https://oslearning.cn/2023/03/29/new-paper/"/>
-    <published>2023-03-29T11:57:53.000Z</published>
-    <title>new paper</title>
-    <updated>2023-03-29T16:06:33.000Z</updated>
   <summary type="text"></summary></entry>
 </feed>
