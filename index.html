@@ -86,7 +86,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">4</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">5</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">22</span></a></li><li class="menu-item menu-item-简报中心"><a href="/briefs/" rel="section"><i class="fa fa-newspaper fa-fw"></i>简报中心</a></li><li class="menu-item menu-item-订阅"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>订阅</a></li><li class="menu-item menu-item-本地阅读"><a href="/reading/" rel="section"><i class="fa fa-bookmark fa-fw"></i>本地阅读</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">9</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">6</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">24</span></a></li><li class="menu-item menu-item-简报中心"><a href="/briefs/" rel="section"><i class="fa fa-newspaper fa-fw"></i>简报中心</a></li><li class="menu-item menu-item-linux-每日知识"><a href="/linux-daily-knowledge/" rel="section"><i class="fa fa-book fa-fw"></i>Linux 每日知识</a></li><li class="menu-item menu-item-订阅"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>订阅</a></li><li class="menu-item menu-item-本地阅读"><a href="/reading/" rel="section"><i class="fa fa-bookmark fa-fw"></i>本地阅读</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
@@ -151,18 +151,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">22</span>
+          <span class="site-state-item-count">24</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-count">6</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-count">9</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -184,6 +184,231 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/linux-daily-knowledge/trace-wakeup-vs-running/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/picture/avatar.jpg">
+      <meta itemprop="name" content="lzh">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS-learning">
+      <meta itemprop="description" content="self blog">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="undefined | OS-learning">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/linux-daily-knowledge/trace-wakeup-vs-running/" class="post-title-link" itemprop="url">线程被唤醒了吗，还是已经上了 CPU？用调度 tracepoint 区分</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-16 09:52:35" itemprop="dateCreated datePublished" datetime="2026-12-16T09:52:35+08:00">2026-12-16 09:52</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-16 09:54:04" itemprop="dateModified" datetime="2026-12-16T09:54:04+08:00">2026-12-16 09:54</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Linux-%E6%AF%8F%E6%97%A5%E7%9F%A5%E8%AF%86/" itemprop="url" rel="index"><span itemprop="name">Linux 每日知识</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>一个线程等到通知后，什么时候才真正有机会继续跑？排查等待延迟时，这两个时间点不能混用。<strong>对一个已阻塞的线程，<code>sched_wakeup</code> 标出它被置为可运行的时刻，<code>sched_switch</code> 的 <code>next_pid</code> 标出调度器选中它切入的时刻。</strong> 仅看到唤醒事件，不能说线程已经恢复执行。</p>
+<h2 id="先认清三个事件各在说什么"><a href="#先认清三个事件各在说什么" class="headerlink" title="先认清三个事件各在说什么"></a>先认清三个事件各在说什么</h2><p>下面按 Linux v6.12 的事件定义和调度器调用点来读：</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>要看的字段</th>
+<th>这条记录能说明什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sched_waking</code></td>
+<td><code>pid</code></td>
+<td>唤醒侧已进入针对该任务的唤醒处理；事件在发起唤醒的上下文记录，不代表目标已切入。</td>
+</tr>
+<tr>
+<td><code>sched_wakeup</code></td>
+<td><code>pid</code></td>
+<td>调度器在唤醒路径上把目标标成 <code>TASK_RUNNING</code>。记录这条事件的上下文不一定是唤醒发起方。</td>
+</tr>
+<tr>
+<td><code>sched_switch</code></td>
+<td><code>next_pid</code></td>
+<td>调度器选中该任务作为接下来要运行的任务。记录点在实际上下文切换之前，是观测切入的边界，不是业务代码已经执行的时间戳。</td>
+</tr>
+</tbody></table>
+<p>这里的 <code>TASK_RUNNING</code> 不能单凭名字理解成“正在某个 CPU 上执行”：就绪、能被调度的任务也可处在这个状态。类似地，唤醒事件里的 <code>target_cpu</code> 是事件记录时的目标 CPU 信息，不是线程已经在那里运行的证据；实际在哪个 CPU 切入，要看对应的 <code>sched_switch</code> 记录。</p>
+<h2 id="按线程-ID-配对一次唤醒和切入"><a href="#按线程-ID-配对一次唤醒和切入" class="headerlink" title="按线程 ID 配对一次唤醒和切入"></a>按线程 ID 配对一次唤醒和切入</h2><p>以下是为说明读法编写的简化示意，不是实测记录。假定以下记录属于线程 4242 的同一次等待，且时间戳来自可跨 CPU 比较的时钟：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">CPU 2   37.000020   sched_switch  prev_pid=4242 prev_state=D next_pid=801</span><br><span class="line">CPU 1   37.000170   sched_wakeup  pid=4242 target_cpu=2</span><br><span class="line">CPU 2   37.000260   sched_switch  prev_pid=801 next_pid=4242</span><br></pre></td></tr></table></figure>
+
+<p>第一行表明 4242 因等待而切出；第二行记录唤醒；第三行才是 CPU 2 的调度器选中它切入。用后两行的时间戳相减，这一轮从“记录为可运行”到“被选中切入”约 <strong>90 微秒</strong>。这不是从发出通知到业务处理完成的耗时，也不能证明线程醒来后读到的等待条件为真。</p>
+<h2 id="看真实记录时，先排除三个误判"><a href="#看真实记录时，先排除三个误判" class="headerlink" title="看真实记录时，先排除三个误判"></a>看真实记录时，先排除三个误判</h2><ol>
+<li><strong>按事件字段找目标。</strong> 在 tracefs 中先看该内核的 <code>events/sched/事件名/format</code>。以 4242 为例，唤醒事件使用 <code>pid == 4242</code>，切换事件使用 <code>next_pid == 4242</code>；想同时看到它离开 CPU，再加 <code>prev_pid == 4242</code>。不要用公共字段 <code>common_pid</code> 代替事件自己的目标任务字段。</li>
+<li><strong>确认时钟能比较。</strong> 若两条记录来自不同 CPU，先检查同一 tracing 实例的 <code>trace_clock</code>。<code>local</code> 不保证跨核同步；需要做跨核时间差时，可在采集前选择可用的同步时钟，如 <code>global</code>。</li>
+<li><strong>先确认线程确实阻塞过。</strong> <code>sched_wakeup</code> 也可能出现在任务已经准备睡眠、却还没切出 CPU 的窗口里，这时未必有对应的切入记录。能找到同一线程因睡眠切出的记录（如 <code>prev_pid == 4242</code> 且状态为 <code>S</code> 或 <code>D</code>），再把随后同一轮的唤醒与切入配成一对。采集窗口截断、缓冲区覆盖和过滤也会丢事件；缺了关键记录就别硬算。若切入很快但业务仍慢，应在实际条件检查或工作开始处另找观测点。</li>
+</ol>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/include/trace/events/sched.h#L141-L269">Linux v6.12：调度 tracepoint 定义及字段</a></li>
+<li>Linux v6.12 调用点：<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/kernel/sched/core.c#L4127-L4171"><code>sched_waking</code></a>、<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/kernel/sched/core.c#L3648-L3655"><code>sched_wakeup</code></a>、<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/kernel/sched/core.c#L3710-L3757">尚未阻塞时的唤醒</a>、<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/kernel/sched/core.c#L6684-L6694"><code>sched_switch</code></a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/Documentation/trace/events.rst#L104-L255">Linux v6.12：事件格式与过滤</a>；<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/Documentation/trace/ftrace.rst#L515-L604">ftrace 的 trace clock</a></li>
+</ul>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/linux-daily-knowledge/wait-event-recheck-condition/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/picture/avatar.jpg">
+      <meta itemprop="name" content="lzh">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS-learning">
+      <meta itemprop="description" content="self blog">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="undefined | OS-learning">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/linux-daily-knowledge/wait-event-recheck-condition/" class="post-title-link" itemprop="url">wait_event() 为什么被唤醒后还要重新检查条件？</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-16 09:52:35" itemprop="dateCreated datePublished" datetime="2026-12-16T09:52:35+08:00">2026-12-16 09:52</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-16 09:54:04" itemprop="dateModified" datetime="2026-12-16T09:54:04+08:00">2026-12-16 09:54</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Linux-%E6%AF%8F%E6%97%A5%E7%9F%A5%E8%AF%86/" itemprop="url" rel="index"><span itemprop="name">Linux 每日知识</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>两个内核线程都在等同一个工作队列。生产者放入一项工作并调用 <code>wake_up()</code>，两个等待者都被唤醒。线程 A 先运行，取走了唯一的工作；等线程 B 再检查时，队列已经空了。B 得继续等，不能把这次唤醒当作领到了工作。</p>
+<p><strong>唤醒给任务一次继续执行的机会，不替它判断条件，更不预留资源。</strong> <code>wait_event()</code> 因此等的是条件成立，而不是收到一次 <code>wake_up()</code>。</p>
+<h2 id="为什么先检查一次，准备睡眠前又检查一次？"><a href="#为什么先检查一次，准备睡眠前又检查一次？" class="headerlink" title="为什么先检查一次，准备睡眠前又检查一次？"></a>为什么先检查一次，准备睡眠前又检查一次？</h2><p>以 Linux v6.12 中不带后缀的 <code>wait_event()</code> 为例：</p>
+<ol>
+<li><strong>快路径。</strong> 调用时先判断条件。如果已经为真，不用挂等待队列，也不必调用 <code>schedule()</code>。</li>
+<li><strong>准备等待。</strong> 第一次没等到，<code>prepare_to_wait_event()</code> 会在等待项尚未挂入时把它加入队列，并把当前任务的状态设为 <code>TASK_UNINTERRUPTIBLE</code>。写入这个状态不等于已经让出 CPU。宏随后检查条件；仍为假才调用 <code>schedule()</code>。</li>
+<li><strong>醒来重查。</strong> <code>schedule()</code> 返回后，代码回到循环顶部，重新准备等待并求值条件。若条件成立，<code>finish_wait()</code> 把任务状态设回 <code>TASK_RUNNING</code>，并移除尚在队列里的等待项；若不成立，继续等。</li>
+</ol>
+<p>第二步的顺序和第三步解决的是两个问题。假如线程查到队列为空，就直接入队睡眠，中间可能发生这样的事：生产者放入工作，调用 <code>wake_up()</code>，却找不到尚未入队的线程。线程随后才睡下，错过了这次通知。先登记等待、再检查条件，在共享状态正确同步的前提下，已经放入且仍可取的工作会被这次检查发现；之后才发生的更新，则可以唤醒已登记的等待者。即使唤醒恰好发生在条件检查和 <code>schedule()</code> 之间，调度器也可以把尚未阻塞的线程状态改回 <code>TASK_RUNNING</code>，它不会因为此前设置的等待状态而阻塞。</p>
+<p>第三步回答的是另一件事：<strong>曾满足的条件，等你有机会运行时未必还满足。</strong> 等待队列上的唤醒流程不执行传给宏的 C 表达式。唤醒和条件判定之间，其他线程完全可能先一步改掉状态。</p>
+<h2 id="条件检查通过，也不等于已经拿到工作"><a href="#条件检查通过，也不等于已经拿到工作" class="headerlink" title="条件检查通过，也不等于已经拿到工作"></a>条件检查通过，也不等于已经拿到工作</h2><p>回到开头的队列例子，即使 B 重查时看到“非空”，从 <code>wait_event()</code> 返回到它真正取任务之间，也还有时间差。例如，取工作时可以在同一把队列锁下检查并出队；拿锁后发现队列已空，就释放锁，回到等待流程。别把出队写进条件表达式：同一个表达式会反复求值，判断条件不应该顺手把工作取走。</p>
+<p>实现时把两条规则分开看：生产者先按共享状态的同步规则放入工作，再通知等待者；等待者通过可重复求值的条件检查是否有工作，通过锁或等价的同步协议安全地取得工作。等待队列管的是等待和唤醒，不代替保护业务数据的同步。这里讨论的是可睡眠上下文中的普通 <code>wait_event()</code>，不涉及超时、信号退出或独占等待的语义。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/include/linux/wait.h#L299-L346">Linux v6.12：<code>wait_event()</code> 和 <code>___wait_event()</code></a></li>
+<li>Linux v6.12：<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/kernel/sched/wait.c#L56-L111"><code>wake_up()</code> 的队列扫描</a>、<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/kernel/sched/wait.c#L260-L391">等待项的登记与清理</a>、<a target="_blank" rel="noopener" href="https://github.com/torvalds/linux/blob/v6.12/kernel/sched/core.c#L3710-L3757">真正阻塞前收到唤醒的分支</a></li>
+</ul>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -921,190 +1146,6 @@
 
 
 
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/briefs/skill-radar/2026-11-29-daily/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/picture/avatar.jpg">
-      <meta itemprop="name" content="lzh">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS-learning">
-      <meta itemprop="description" content="self blog">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="undefined | OS-learning">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/briefs/skill-radar/2026-11-29-daily/" class="post-title-link" itemprop="url">Skill 雷达｜2026年11月29日</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-11-29 09:09:59" itemprop="dateCreated datePublished" datetime="2026-11-29T09:09:59+08:00">2026-11-29 09:09</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-11-29 09:09:59" itemprop="dateModified" datetime="2026-11-29T09:09:59+08:00">2026-11-29 09:09</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Skill-%E9%9B%B7%E8%BE%BE/" itemprop="url" rel="index"><span itemprop="name">Skill 雷达</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>本期从两个容易返工的环节入手：ui-design 先把页面放到可编辑的画布上，讨论布局和空状态，再用项目已有组件实现；typescript-pro 从接口和状态分支着手，用类型检查发现遗漏或混用。浏览器验收和前端视觉设计另列在候选表，仍在冷却期，不重复推荐。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/briefs/skill-radar/2026-11-29-daily/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://oslearning.cn/briefs/github-weekly/2026-11-28-daily/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/picture/avatar.jpg">
-      <meta itemprop="name" content="lzh">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS-learning">
-      <meta itemprop="description" content="self blog">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="undefined | OS-learning">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/briefs/github-weekly/2026-11-28-daily/" class="post-title-link" itemprop="url">GitHub 日报｜2026年11月28日</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2026-11-28 09:02:52" itemprop="dateCreated datePublished" datetime="2026-11-28T09:02:52+08:00">2026-11-28 09:02</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-11-28 09:02:52" itemprop="dateModified" datetime="2026-11-28T09:02:52+08:00">2026-11-28 09:02</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/GitHub-%E6%97%A5%E6%A6%9C/" itemprop="url" rel="index"><span itemprop="name">GitHub 日榜</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>今天的日榜里，Superpowers 把设计确认、编码和验证拆开，CLI-Anything 则把已有应用的操作封装成代理可调用的命令。资料整理也有两条路：Firecrawl 面向页面正文和站点目录，last30days 聚合近期跨平台讨论。榜上还有把架构草图重绘成发布插图、把长视频剪成短片，以及动手训练小语言模型的项目。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/briefs/github-weekly/2026-11-28-daily/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
   <nav class="pagination">
     <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/2/"><i class="fa fa-angle-right"></i></a>
   </nav>
@@ -1149,6 +1190,8 @@
 <script src="/js/third-party/search/local-search.js"></script>
 
 
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/9.4.0/mermaid.min.js","integrity":"sha256-3JloMMI/ZQx6ryuhhZTsQJQmGAkXeni6PkshX7UUO2s="}}</script>
+  <script src="/js/third-party/tags/mermaid.js"></script>
 
 
 

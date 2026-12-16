@@ -10,7 +10,37 @@
   
   <subtitle>just try it</subtitle>
   <title>OS-learning</title>
-  <updated>2026-12-13T02:33:27.000Z</updated>
+  <updated>2026-12-16T01:54:04.000Z</updated>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="Linux 每日知识" scheme="https://oslearning.cn/categories/Linux-%E6%AF%8F%E6%97%A5%E7%9F%A5%E8%AF%86/"/>
+    <category term="Linux 内核" scheme="https://oslearning.cn/tags/Linux-%E5%86%85%E6%A0%B8/"/>
+    <category term="ftrace" scheme="https://oslearning.cn/tags/ftrace/"/>
+    <category term="调度观测" scheme="https://oslearning.cn/tags/%E8%B0%83%E5%BA%A6%E8%A7%82%E6%B5%8B/"/>
+    <id>https://oslearning.cn/linux-daily-knowledge/trace-wakeup-vs-running/</id>
+    <link href="https://oslearning.cn/linux-daily-knowledge/trace-wakeup-vs-running/"/>
+    <published>2026-12-16T01:52:35.000Z</published>
+    <summary type="text">一个线程等到通知后，什么时候才真正有机会继续跑？排查等待延迟时，这两个时间点不能混用。对一个已阻塞的线程，sched_wakeup 标出它被置为可运行的时刻，sched_switch 的 next_pid 标出调度器选中它切入的时刻。 仅看到唤醒事件，不能说线程已经恢复执行。 先认清三个事件各在说什么 下面按 Linux v6.12 的事件定义和调度器调用点</summary>
+    <title>线程被唤醒了吗，还是已经上了 CPU？用调度 tracepoint 区分</title>
+    <updated>2026-12-16T01:54:04.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>lzh</name>
+    </author>
+    <category term="Linux 每日知识" scheme="https://oslearning.cn/categories/Linux-%E6%AF%8F%E6%97%A5%E7%9F%A5%E8%AF%86/"/>
+    <category term="Linux 内核" scheme="https://oslearning.cn/tags/Linux-%E5%86%85%E6%A0%B8/"/>
+    <category term="等待队列" scheme="https://oslearning.cn/tags/%E7%AD%89%E5%BE%85%E9%98%9F%E5%88%97/"/>
+    <category term="内核同步" scheme="https://oslearning.cn/tags/%E5%86%85%E6%A0%B8%E5%90%8C%E6%AD%A5/"/>
+    <id>https://oslearning.cn/linux-daily-knowledge/wait-event-recheck-condition/</id>
+    <link href="https://oslearning.cn/linux-daily-knowledge/wait-event-recheck-condition/"/>
+    <published>2026-12-16T01:52:35.000Z</published>
+    <summary type="text">两个内核线程都在等同一个工作队列。生产者放入一项工作并调用 wake_up()，两个等待者都被唤醒。线程 A 先运行，取走了唯一的工作；等线程 B 再检查时，队列已经空了。B 得继续等，不能把这次唤醒当作领到了工作。 唤醒给任务一次继续执行的机会，不替它判断条件，更不预留资源。 wait_event() 因此等的是条件成立，而不是收到一次 wake_up()</summary>
+    <title>wait_event() 为什么被唤醒后还要重新检查条件？</title>
+    <updated>2026-12-16T01:54:04.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>lzh</name>
@@ -230,24 +260,4 @@
     <title>Hello World test</title>
     <updated>2026-11-18T03:22:10.000Z</updated>
   </entry>
-  <entry>
-    <author>
-      <name>lzh</name>
-    </author>
-    <id>https://oslearning.cn/2023/03/30/autopage/</id>
-    <link href="https://oslearning.cn/2023/03/30/autopage/"/>
-    <published>2023-03-30T14:18:11.000Z</published>
-    <title>autopage</title>
-    <updated>2023-03-30T14:18:51.000Z</updated>
-  <summary type="text"></summary></entry>
-  <entry>
-    <author>
-      <name>lzh</name>
-    </author>
-    <id>https://oslearning.cn/2023/03/30/file2/</id>
-    <link href="https://oslearning.cn/2023/03/30/file2/"/>
-    <published>2023-03-29T16:22:02.000Z</published>
-    <title>file2</title>
-    <updated>2023-03-29T16:22:28.000Z</updated>
-  <summary type="text"></summary></entry>
 </feed>

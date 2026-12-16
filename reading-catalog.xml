@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <reading-catalog>
+<entry><url>/linux-daily-knowledge/trace-wakeup-vs-running/</url><title>线程被唤醒了吗，还是已经上了 CPU？用调度 tracepoint 区分</title><published>2026-12-16T01:52:35.000Z</published><updated>2026-12-16T01:54:04.000Z</updated></entry>
+<entry><url>/linux-daily-knowledge/wait-event-recheck-condition/</url><title>wait_event() 为什么被唤醒后还要重新检查条件？</title><published>2026-12-16T01:52:35.000Z</published><updated>2026-12-16T01:54:04.000Z</updated></entry>
 <entry><url>/briefs/github-weekly/2026-12-13-daily/</url><title>GitHub 日报｜2026年12月13日</title><published>2026-12-13T02:33:27.000Z</published><updated>2026-12-13T02:33:27.000Z</updated></entry>
 <entry><url>/briefs/github-weekly/2026-12-11-daily/</url><title>GitHub 日报｜2026年12月11日</title><published>2026-12-11T14:59:55.000Z</published><updated>2026-12-11T14:59:55.000Z</updated></entry>
 <entry><url>/briefs/skill-radar/2026-12-08-daily/</url><title>Skill 雷达｜2026年12月08日</title><published>2026-12-11T14:17:32.000Z</published><updated>2026-12-11T14:17:32.000Z</updated></entry>
